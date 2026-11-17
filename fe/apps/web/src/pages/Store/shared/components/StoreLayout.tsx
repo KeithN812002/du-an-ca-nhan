@@ -1,6 +1,7 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { useRouterState } from '@tanstack/react-router'
 import { useExpiredSessionGuard } from '../hooks/useStoreSession'
+import { StoreBackdrop } from './StoreBackdrop'
 import { StoreFooter } from './StoreFooter'
 import { StoreHeader } from './StoreHeader'
 
@@ -22,7 +23,8 @@ export function StoreLayout({ children }: StoreLayoutProps) {
     }, [pathname])
 
     return (
-        <div ref={scrollRef} className="flex h-dvh flex-col overflow-y-auto bg-background text-foreground">
+        <div ref={scrollRef} className="isolate flex h-dvh flex-col overflow-y-auto bg-background text-foreground">
+            <StoreBackdrop />
             <StoreHeader />
             <main className="flex-1 py-6">{children}</main>
             <StoreFooter />
