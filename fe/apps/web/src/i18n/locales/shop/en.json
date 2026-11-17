@@ -1,0 +1,316 @@
+{
+    "common": {
+        "keyword": "Keyword"
+    },
+    "enums": {
+        "publishStatus": {
+            "DRAFT": "Draft",
+            "PUBLISHED": "Published",
+            "HIDDEN": "Hidden"
+        },
+        "productType": {
+            "SINGLE": "Single card",
+            "SEALED": "Sealed product"
+        },
+        "cardRarity": {
+            "COMMON": "Common",
+            "UNCOMMON": "Uncommon",
+            "RARE": "Rare",
+            "DOUBLE_RARE": "Double Rare",
+            "ULTRA_RARE": "Ultra Rare",
+            "ILLUSTRATION_RARE": "Illustration Rare",
+            "SPECIAL_ILLUSTRATION_RARE": "Special Illustration Rare",
+            "HYPER_RARE": "Hyper Rare",
+            "PROMO": "Promo"
+        },
+        "sealedType": {
+            "BOOSTER_PACK": "Booster pack",
+            "BOOSTER_BOX": "Booster box",
+            "ELITE_TRAINER_BOX": "Elite Trainer Box",
+            "BOOSTER_BUNDLE": "Booster Bundle",
+            "TIN": "Tin",
+            "DECK": "Deck",
+            "OTHER": "Other"
+        },
+        "cardCondition": {
+            "NM": "Near Mint (NM)",
+            "LP": "Lightly Played (LP)",
+            "MP": "Moderately Played (MP)",
+            "HP": "Heavily Played (HP)",
+            "DMG": "Damaged (DMG)",
+            "SEALED": "Sealed"
+        },
+        "cardLanguage": {
+            "EN": "English",
+            "JP": "Japanese",
+            "VI": "Vietnamese",
+            "KR": "Korean",
+            "CN": "Chinese"
+        },
+        "courseLevel": {
+            "BEGINNER": "Beginner",
+            "INTERMEDIATE": "Intermediate",
+            "ADVANCED": "Advanced"
+        },
+        "lessonType": {
+            "VIDEO": "Video",
+            "TEXT": "Text"
+        },
+        "orderStatus": {
+            "PENDING": "Pending",
+            "CONFIRMED": "Confirmed",
+            "SHIPPING": "Shipping",
+            "COMPLETED": "Completed",
+            "CANCELLED": "Cancelled"
+        },
+        "paymentStatus": {
+            "UNPAID": "Unpaid",
+            "PAID": "Paid"
+        },
+        "paymentMethod": {
+            "COD": "Cash on delivery (COD)",
+            "BANK_TRANSFER": "Bank transfer"
+        },
+        "enrollmentStatus": {
+            "ACTIVE": "Active",
+            "REVOKED": "Revoked"
+        },
+        "orderItemType": {
+            "CARD": "Card",
+            "COURSE": "Course"
+        },
+        "orderAction": {
+            "CREATE": "Order created",
+            "CONFIRM": "Order confirmed",
+            "CONFIRM_PAYMENT": "Payment confirmed",
+            "SHIP": "Shipped",
+            "COMPLETE": "Order completed",
+            "CANCEL": "Order cancelled"
+        },
+        "orderSource": {
+            "CUSTOMER": "Customer",
+            "ADMIN": "Admin"
+        }
+    },
+    "cardSet": {
+        "fields": {
+            "code": "Set code",
+            "name": "Set name",
+            "series": "Series",
+            "releaseDate": "Release date",
+            "logoUrl": "Logo URL",
+            "productCount": "Products"
+        },
+        "filter": {
+            "keyword": "Set code or name"
+        },
+        "messages": {
+            "createSuccess": "Card set added.",
+            "updateSuccess": "Card set updated.",
+            "deleteSuccess": "Card set deleted.",
+            "confirmDelete": "Delete the card set \"{{name}}\"? A set that still has products cannot be deleted."
+        },
+        "validation": {
+            "codePattern": "The set code may only contain uppercase letters, digits and hyphens."
+        }
+    },
+    "product": {
+        "fields": {
+            "image": "Image",
+            "code": "Product code",
+            "name": "Product name",
+            "productType": "Product type",
+            "cardSet": "Card set",
+            "cardNumber": "Card number",
+            "rarity": "Rarity",
+            "sealedType": "Sealed type",
+            "imageUrl": "Image URL",
+            "description": "Description",
+            "isFeatured": "Featured on home page",
+            "minPrice": "Lowest price",
+            "totalStock": "Stock"
+        },
+        "sections": {
+            "info": "Product information",
+            "skus": "SKUs"
+        },
+        "sku": {
+            "cardCondition": "Condition",
+            "language": "Language",
+            "price": "Price (VND)",
+            "stockQty": "Stock",
+            "empty": "No SKU yet. Add at least one SKU."
+        },
+        "actions": {
+            "addSku": "Add SKU",
+            "removeSku": "Remove SKU"
+        },
+        "filter": {
+            "keyword": "Code, name or card number"
+        },
+        "messages": {
+            "createSuccess": "Product added.",
+            "updateSuccess": "Product updated.",
+            "deleteSuccess": "Product deleted.",
+            "confirmDelete": "Delete the product \"{{name}}\"? Only drafts can be deleted."
+        },
+        "validation": {
+            "skuRequired": "A product needs at least one SKU.",
+            "skuDuplicate": "Duplicate SKU (condition + language).",
+            "conditionInvalid": "The SKU condition does not match the product type."
+        }
+    },
+    "course": {
+        "fields": {
+            "thumbnail": "Thumbnail",
+            "code": "Course code",
+            "title": "Course title",
+            "slug": "Slug",
+            "summary": "Summary",
+            "description": "Description",
+            "level": "Level",
+            "price": "Price (VND)",
+            "listPrice": "List price (VND)",
+            "thumbnailUrl": "Thumbnail URL",
+            "instructorName": "Instructor",
+            "isFeatured": "Featured on home page",
+            "lessonCount": "Lessons",
+            "enrollmentCount": "Students"
+        },
+        "tabs": {
+            "info": "Information",
+            "curriculum": "Curriculum"
+        },
+        "sections": {
+            "curriculum": "Curriculum",
+            "empty": "No section yet. Add the first section."
+        },
+        "section": {
+            "title": "Section",
+            "emptyLessons": "This section has no lessons yet."
+        },
+        "lesson": {
+            "title": "Lesson title",
+            "lessonType": "Lesson type",
+            "videoUrl": "Video URL",
+            "content": "Content",
+            "durationMinutes": "Duration (minutes)",
+            "isPreview": "Free preview"
+        },
+        "actions": {
+            "addSection": "Add section",
+            "addLesson": "Add lesson",
+            "moveUp": "Move up",
+            "moveDown": "Move down",
+            "removeSection": "Remove section",
+            "removeLesson": "Remove lesson"
+        },
+        "hints": {
+            "slug": "Suggested from the title. Lowercase letters, digits and hyphens only."
+        },
+        "filter": {
+            "keyword": "Course code or title"
+        },
+        "messages": {
+            "createSuccess": "Course added.",
+            "updateSuccess": "Course updated.",
+            "deleteSuccess": "Course deleted.",
+            "confirmDelete": "Delete the course \"{{name}}\"? Only drafts can be deleted.",
+            "confirmRemoveSection": "Remove the section \"{{name}}\" and its {{count}} lesson(s)? The change only applies after you save."
+        },
+        "validation": {
+            "slugPattern": "The slug may only contain lowercase letters, digits and hyphens.",
+            "listPriceInvalid": "The list price must be greater than or equal to the price.",
+            "publishNoLesson": "A course needs at least one lesson before it can be published.",
+            "videoUrlInvalid": "The video URL must start with http:// or https://."
+        }
+    },
+    "order": {
+        "fields": {
+            "code": "Order code",
+            "customerUsername": "Customer account",
+            "receiverName": "Receiver",
+            "phone": "Phone",
+            "email": "Email",
+            "shippingAddress": "Shipping address",
+            "note": "Note",
+            "itemCount": "Lines",
+            "subtotal": "Subtotal",
+            "shippingFee": "Shipping fee",
+            "total": "Total",
+            "paymentMethod": "Payment method",
+            "paymentStatus": "Payment",
+            "paidAt": "Paid at",
+            "cancelReason": "Cancellation reason"
+        },
+        "sections": {
+            "receiver": "Delivery information",
+            "payment": "Payment",
+            "items": "Order lines ({{count}})",
+            "history": "Order history"
+        },
+        "item": {
+            "image": "Image",
+            "name": "Name",
+            "detail": "Detail",
+            "type": "Type",
+            "unitPrice": "Unit price",
+            "quantity": "Qty",
+            "lineTotal": "Line total"
+        },
+        "history": {
+            "empty": "No history yet."
+        },
+        "filter": {
+            "keyword": "Order code, receiver, phone or account"
+        },
+        "actions": {
+            "confirmPayment": "Confirm payment received",
+            "ship": "Ship",
+            "complete": "Complete order",
+            "cancel": "Cancel order"
+        },
+        "confirmDialog": {
+            "confirm": {
+                "title": "Confirm order",
+                "description": "Confirm order {{code}}? It will move to Confirmed."
+            },
+            "confirmPayment": {
+                "title": "Confirm payment received",
+                "description": "Confirm that order {{code}} has been paid? Courses in the order will be enrolled for the customer."
+            },
+            "ship": {
+                "title": "Ship order",
+                "description": "Move order {{code}} to Shipping?"
+            },
+            "complete": {
+                "title": "Complete order",
+                "description": "Complete order {{code}}? An unpaid COD order will be recorded as paid."
+            }
+        },
+        "cancelDialog": {
+            "title": "Cancel order",
+            "description": "A cancelled order returns its stock. Please enter the reason for cancelling."
+        },
+        "messages": {
+            "confirmSuccess": "Order confirmed.",
+            "confirmPaymentSuccess": "Payment confirmed.",
+            "shipSuccess": "Order is being shipped.",
+            "completeSuccess": "Order completed.",
+            "cancelSuccess": "Order cancelled."
+        }
+    },
+    "enrollment": {
+        "fields": {
+            "username": "Account",
+            "course": "Course",
+            "courseTitle": "Course",
+            "orderCode": "Order code",
+            "enrolledAt": "Enrolled at",
+            "progress": "Progress"
+        },
+        "filter": {
+            "keyword": "Account or course title"
+        }
+    }
+}

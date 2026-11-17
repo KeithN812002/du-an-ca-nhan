@@ -1,0 +1,67 @@
+# Profile "it": integration tests. Replaces the Consul key config/core-app,local/data with dummy values;
+# only PostgreSQL is real (Testcontainers, see the test class). Redis/Keycloak/MinIO are never called by the
+# endpoints under test, so their clients only need syntactically valid settings.
+spring:
+  cloud:
+    consul:
+      enabled: false
+      config:
+        enabled: false
+      discovery:
+        enabled: false
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          # Never fetched: the tests send no token.
+          jwk-set-uri: http://localhost:1/certs
+
+redis:
+  active-cluster: false
+  host: localhost
+  port: 1
+  client-secret: ""
+  default-expire: "60"
+  default-time-unit: SECONDS
+  config:
+    nodes: [ "localhost:1" ]
+
+keycloak:
+  auth-server-url: http://localhost:1
+  realm: it
+  resource:
+    app: it-client
+  credentials:
+    secret: it-secret
+
+minio:
+  host-url: http://localhost:1
+  access-name: it
+  access-secret: it-secret
+
+app:
+  app-name: PokeAcademy IT
+  login-url: http://localhost:1
+  email:
+    crypto:
+      key: 0123456789abcdef
+  otp:
+    change-password-expire-minutes: 5
+    change-password-cooldown-minutes: 1
+
+security:
+  white-list:
+    - /shop/public/**
+  skip-all-permissions: false
+
+shop:
+  shipping-fee: 30000
+  payment:
+    bank-code: IT
+    account-no: "0"
+    account-name: IT
+
+app.logging:
+  use-json-format: false
+  logstash:
+    enabled: false

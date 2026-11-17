@@ -1,0 +1,62 @@
+{
+    "fields": {
+        "userName": "アカウント",
+        "personalName": "ユーザー名",
+        "role": "ロール",
+        "assignRoles": "ロール割り当て",
+        "isInternal": "アカウント種別",
+        "authorizationStatus": "権限付与状況",
+        "unassignedRole": "未割り当て",
+        "assignedRole": "割り当て済み",
+        "externalUnitCode": "組織コード"
+    },
+    "isInternal": {
+        "true": "内部",
+        "false": "外部"
+    },
+    "actions": {
+        "assignRoles": "ロールを割り当て",
+        "saveData": "データを保存",
+        "resetPassword": "パスワードをリセット",
+        "resetPasswordBulk": "パスワードをリセット",
+        "activeBulk": "有効化",
+        "inactiveBulk": "無効化",
+        "deleteBulk": "削除"
+    },
+    "errors": {
+        "roleRequired": "ユーザーにロールを1つ以上選択してください。",
+        "userNameFormat": "ユーザー名には半角英字、数字、および . _ - のみ使用できます（スペース不可、記号で始まる・終わることはできません）。"
+    },
+    "messages": {
+        "confirmActive": "ユーザー「{{name}}」を有効化してもよろしいですか？",
+        "confirmActiveTitle": "有効化の確認",
+        "confirmInactiveTitle": "無効化の確認",
+        "confirmInactive": "ユーザー「{{name}}」を無効化してもよろしいですか？",
+        "confirmDelete": "ユーザー「{{name}}」を削除してもよろしいですか？",
+        "confirmResetPassword": "ユーザー「{{name}}」のパスワードをリセットしてもよろしいですか？",
+        "confirmResetPasswordTitle": "パスワードリセットの確認",
+        "confirmResetPasswordBulk": "選択した{{count}}件のユーザーのパスワードを一括リセットしてもよろしいですか？",
+        "confirmResetPasswordBulkTitle": "パスワード一括リセットの確認",
+        "confirmActiveBulk": "選択した{{count}}件のユーザーを有効化してもよろしいですか？",
+        "confirmActiveBulkTitle": "一括有効化の確認",
+        "confirmInactiveBulk": "選択した{{count}}件のユーザーを無効化してもよろしいですか？",
+        "confirmInactiveBulkTitle": "一括無効化の確認",
+        "confirmDeleteBulk": "選択した{{count}}件のユーザーを削除してもよろしいですか？",
+        "confirmDeleteBulkTitle": "一括削除の確認",
+        "activeBulkSuccess": "一括有効化が完了しました。",
+        "inactiveBulkSuccess": "一括無効化が完了しました。",
+        "deleteBulkSuccess": "一括削除が完了しました。",
+        "resetPasswordSuccess": "パスワードをリセットしました。",
+        "resetPasswordBulkSuccess": "パスワードを一括リセットしました。",
+        "createSuccess": "ユーザーを作成しました。",
+        "createError": "ユーザーの作成に失敗しました。",
+        "updateSuccess": "ユーザーを更新しました。",
+        "updateError": "ユーザーの更新に失敗しました。",
+        "deleteSuccess": "ユーザーを削除しました。",
+        "deleteError": "ユーザーの削除に失敗しました。",
+        "activeSuccess": "ユーザーを有効化しました。",
+        "activeError": "ユーザーの有効化に失敗しました。",
+        "inactiveSuccess": "ユーザーを無効化しました。",
+        "inactiveError": "ユーザーの無効化に失敗しました。"
+    }
+}

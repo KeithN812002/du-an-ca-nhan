@@ -1,0 +1,17 @@
+{
+    "appTitle": "Core Application",
+    "accessDenied": {
+        "title": "アクセスが拒否されました",
+        "description": "このページにアクセスする権限がありません。"
+    },
+    "welcome": {
+        "title": "ようこそ",
+        "subtitle": "Core Starter",
+        "description1": "新規プロジェクトのための共通基盤です。",
+        "description2": "左側のメニューから機能グループを選択して開始してください。"
+    },
+    "defaultPage": {
+        "noComponentTitle": "機能「{{menuName}}」にはまだコンポーネントがありません。",
+        "contactAdmin": "管理者にお問い合わせください。"
+    }
+}

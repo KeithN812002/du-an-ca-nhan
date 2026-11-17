@@ -1,0 +1,42 @@
+{
+    "fields": {
+        "eventType": "イベント種別",
+        "receiver": "受信者メールアドレス",
+        "subject": "件名",
+        "status": "ステータス",
+        "retryCount": "再試行回数",
+        "sentAt": "送信日時",
+        "body": "本文",
+        "variables": "変数",
+        "variableKey": "パラメーター",
+        "variableValue": "値",
+        "errorMessage": "エラーメッセージ"
+    },
+    "status": {
+        "new": "新規",
+        "pending": "保留中",
+        "processing": "処理中",
+        "success": "成功",
+        "fail": "失敗",
+        "cancelled": "キャンセル済み"
+    },
+    "eventType": {
+        "RESET_PASSWORD": "パスワードリセット",
+        "CREATE_USER": "アカウント作成通知",
+        "OTP_CHANGE_PASSWORD": "パスワード変更OTP通知",
+        "UPDATE_USER": "アカウント更新通知"
+    },
+    "actions": {
+        "resend": "メールを再送信",
+        "resendBulk": "メールを一括再送信"
+    },
+    "messages": {
+        "resendSuccess": "メールを再送信しました",
+        "resendError": "メールの再送信に失敗しました",
+        "resendOnlyFailedOrCancelled": "再送信できるのは失敗またはキャンセル済みのメールのみです",
+        "confirmResendTitle": "再送信の確認",
+        "confirmResendDescription": "このメールを再送信してもよろしいですか？",
+        "confirmResendBulkTitle": "一括再送信の確認",
+        "confirmResendBulkDescription": "選択したメールを再送信してもよろしいですか？"
+    }
+}

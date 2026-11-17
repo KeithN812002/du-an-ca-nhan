@@ -1,0 +1,316 @@
+{
+    "common": {
+        "keyword": "Từ khóa"
+    },
+    "enums": {
+        "publishStatus": {
+            "DRAFT": "Nháp",
+            "PUBLISHED": "Đã xuất bản",
+            "HIDDEN": "Đã ẩn"
+        },
+        "productType": {
+            "SINGLE": "Thẻ lẻ",
+            "SEALED": "Hàng sealed"
+        },
+        "cardRarity": {
+            "COMMON": "Phổ thông (Common)",
+            "UNCOMMON": "Ít gặp (Uncommon)",
+            "RARE": "Hiếm (Rare)",
+            "DOUBLE_RARE": "Double Rare",
+            "ULTRA_RARE": "Ultra Rare",
+            "ILLUSTRATION_RARE": "Illustration Rare",
+            "SPECIAL_ILLUSTRATION_RARE": "Special Illustration Rare",
+            "HYPER_RARE": "Hyper Rare",
+            "PROMO": "Promo"
+        },
+        "sealedType": {
+            "BOOSTER_PACK": "Gói booster",
+            "BOOSTER_BOX": "Hộp booster",
+            "ELITE_TRAINER_BOX": "Elite Trainer Box",
+            "BOOSTER_BUNDLE": "Booster Bundle",
+            "TIN": "Hộp thiếc (Tin)",
+            "DECK": "Bộ bài dựng sẵn (Deck)",
+            "OTHER": "Khác"
+        },
+        "cardCondition": {
+            "NM": "Gần như mới (NM)",
+            "LP": "Hơi cũ (LP)",
+            "MP": "Cũ vừa (MP)",
+            "HP": "Cũ nhiều (HP)",
+            "DMG": "Hư hỏng (DMG)",
+            "SEALED": "Nguyên seal"
+        },
+        "cardLanguage": {
+            "EN": "Tiếng Anh",
+            "JP": "Tiếng Nhật",
+            "VI": "Tiếng Việt",
+            "KR": "Tiếng Hàn",
+            "CN": "Tiếng Trung"
+        },
+        "courseLevel": {
+            "BEGINNER": "Cơ bản",
+            "INTERMEDIATE": "Trung cấp",
+            "ADVANCED": "Nâng cao"
+        },
+        "lessonType": {
+            "VIDEO": "Video",
+            "TEXT": "Văn bản"
+        },
+        "orderStatus": {
+            "PENDING": "Chờ xử lý",
+            "CONFIRMED": "Đã xác nhận",
+            "SHIPPING": "Đang giao",
+            "COMPLETED": "Hoàn tất",
+            "CANCELLED": "Đã huỷ"
+        },
+        "paymentStatus": {
+            "UNPAID": "Chưa thanh toán",
+            "PAID": "Đã thanh toán"
+        },
+        "paymentMethod": {
+            "COD": "Thanh toán khi nhận hàng (COD)",
+            "BANK_TRANSFER": "Chuyển khoản"
+        },
+        "enrollmentStatus": {
+            "ACTIVE": "Đang học",
+            "REVOKED": "Đã thu hồi"
+        },
+        "orderItemType": {
+            "CARD": "Thẻ",
+            "COURSE": "Khóa học"
+        },
+        "orderAction": {
+            "CREATE": "Tạo đơn",
+            "CONFIRM": "Xác nhận đơn",
+            "CONFIRM_PAYMENT": "Xác nhận thanh toán",
+            "SHIP": "Giao hàng",
+            "COMPLETE": "Hoàn tất đơn",
+            "CANCEL": "Huỷ đơn"
+        },
+        "orderSource": {
+            "CUSTOMER": "Khách hàng",
+            "ADMIN": "Quản trị"
+        }
+    },
+    "cardSet": {
+        "fields": {
+            "code": "Mã bộ thẻ",
+            "name": "Tên bộ thẻ",
+            "series": "Dòng thẻ",
+            "releaseDate": "Ngày phát hành",
+            "logoUrl": "Đường dẫn logo",
+            "productCount": "Số sản phẩm"
+        },
+        "filter": {
+            "keyword": "Mã hoặc tên bộ thẻ"
+        },
+        "messages": {
+            "createSuccess": "Đã thêm bộ thẻ.",
+            "updateSuccess": "Đã cập nhật bộ thẻ.",
+            "deleteSuccess": "Đã xoá bộ thẻ.",
+            "confirmDelete": "Bạn có chắc muốn xoá bộ thẻ \"{{name}}\"? Bộ thẻ đang có sản phẩm sẽ không xoá được."
+        },
+        "validation": {
+            "codePattern": "Mã bộ thẻ chỉ gồm chữ in hoa, số và dấu gạch ngang."
+        }
+    },
+    "product": {
+        "fields": {
+            "image": "Ảnh",
+            "code": "Mã sản phẩm",
+            "name": "Tên sản phẩm",
+            "productType": "Loại sản phẩm",
+            "cardSet": "Bộ thẻ",
+            "cardNumber": "Số thẻ",
+            "rarity": "Độ hiếm",
+            "sealedType": "Loại sealed",
+            "imageUrl": "Đường dẫn ảnh",
+            "description": "Mô tả",
+            "isFeatured": "Nổi bật trên trang chủ",
+            "minPrice": "Giá thấp nhất",
+            "totalStock": "Tồn kho"
+        },
+        "sections": {
+            "info": "Thông tin sản phẩm",
+            "skus": "Danh sách SKU"
+        },
+        "sku": {
+            "cardCondition": "Tình trạng",
+            "language": "Ngôn ngữ",
+            "price": "Giá bán (VND)",
+            "stockQty": "Tồn kho",
+            "empty": "Chưa có SKU nào. Hãy thêm ít nhất một SKU."
+        },
+        "actions": {
+            "addSku": "Thêm SKU",
+            "removeSku": "Xoá SKU"
+        },
+        "filter": {
+            "keyword": "Mã, tên hoặc số thẻ"
+        },
+        "messages": {
+            "createSuccess": "Đã thêm sản phẩm.",
+            "updateSuccess": "Đã cập nhật sản phẩm.",
+            "deleteSuccess": "Đã xoá sản phẩm.",
+            "confirmDelete": "Bạn có chắc muốn xoá sản phẩm \"{{name}}\"? Chỉ xoá được sản phẩm ở trạng thái Nháp."
+        },
+        "validation": {
+            "skuRequired": "Sản phẩm phải có ít nhất một SKU.",
+            "skuDuplicate": "Trùng SKU (tình trạng + ngôn ngữ).",
+            "conditionInvalid": "Tình trạng SKU không hợp lệ với loại sản phẩm."
+        }
+    },
+    "course": {
+        "fields": {
+            "thumbnail": "Ảnh bìa",
+            "code": "Mã khóa học",
+            "title": "Tên khóa học",
+            "slug": "Slug",
+            "summary": "Mô tả ngắn",
+            "description": "Mô tả chi tiết",
+            "level": "Cấp độ",
+            "price": "Giá bán (VND)",
+            "listPrice": "Giá gốc (VND)",
+            "thumbnailUrl": "Đường dẫn ảnh bìa",
+            "instructorName": "Giảng viên",
+            "isFeatured": "Nổi bật trên trang chủ",
+            "lessonCount": "Số bài học",
+            "enrollmentCount": "Số học viên"
+        },
+        "tabs": {
+            "info": "Thông tin",
+            "curriculum": "Nội dung"
+        },
+        "sections": {
+            "curriculum": "Chương trình học",
+            "empty": "Chưa có chương nào. Hãy thêm chương đầu tiên."
+        },
+        "section": {
+            "title": "Chương",
+            "emptyLessons": "Chương này chưa có bài học."
+        },
+        "lesson": {
+            "title": "Tên bài học",
+            "lessonType": "Loại bài",
+            "videoUrl": "Đường dẫn video",
+            "content": "Nội dung",
+            "durationMinutes": "Thời lượng (phút)",
+            "isPreview": "Cho học thử"
+        },
+        "actions": {
+            "addSection": "Thêm chương",
+            "addLesson": "Thêm bài học",
+            "moveUp": "Chuyển lên",
+            "moveDown": "Chuyển xuống",
+            "removeSection": "Xoá chương",
+            "removeLesson": "Xoá bài học"
+        },
+        "hints": {
+            "slug": "Tự gợi ý từ tên khóa học. Chỉ gồm chữ thường, số và dấu gạch ngang."
+        },
+        "filter": {
+            "keyword": "Mã hoặc tên khóa học"
+        },
+        "messages": {
+            "createSuccess": "Đã thêm khóa học.",
+            "updateSuccess": "Đã cập nhật khóa học.",
+            "deleteSuccess": "Đã xoá khóa học.",
+            "confirmDelete": "Bạn có chắc muốn xoá khóa học \"{{name}}\"? Chỉ xoá được khóa học ở trạng thái Nháp.",
+            "confirmRemoveSection": "Xoá chương \"{{name}}\" cùng {{count}} bài học bên trong? Thay đổi chỉ có hiệu lực sau khi lưu."
+        },
+        "validation": {
+            "slugPattern": "Slug chỉ gồm chữ thường, số và dấu gạch ngang.",
+            "listPriceInvalid": "Giá gốc phải lớn hơn hoặc bằng giá bán.",
+            "publishNoLesson": "Khóa học phải có ít nhất một bài học trước khi xuất bản.",
+            "videoUrlInvalid": "Đường dẫn video phải bắt đầu bằng http:// hoặc https://."
+        }
+    },
+    "order": {
+        "fields": {
+            "code": "Mã đơn",
+            "customerUsername": "Tài khoản khách",
+            "receiverName": "Người nhận",
+            "phone": "Số điện thoại",
+            "email": "Email",
+            "shippingAddress": "Địa chỉ giao hàng",
+            "note": "Ghi chú",
+            "itemCount": "Số dòng",
+            "subtotal": "Tạm tính",
+            "shippingFee": "Phí vận chuyển",
+            "total": "Tổng tiền",
+            "paymentMethod": "Phương thức thanh toán",
+            "paymentStatus": "Thanh toán",
+            "paidAt": "Thời điểm thanh toán",
+            "cancelReason": "Lý do huỷ"
+        },
+        "sections": {
+            "receiver": "Thông tin nhận hàng",
+            "payment": "Thanh toán",
+            "items": "Dòng đơn ({{count}})",
+            "history": "Lịch sử đơn"
+        },
+        "item": {
+            "image": "Ảnh",
+            "name": "Tên",
+            "detail": "Chi tiết",
+            "type": "Loại",
+            "unitPrice": "Đơn giá",
+            "quantity": "SL",
+            "lineTotal": "Thành tiền"
+        },
+        "history": {
+            "empty": "Chưa có lịch sử."
+        },
+        "filter": {
+            "keyword": "Mã đơn, người nhận, SĐT hoặc tài khoản"
+        },
+        "actions": {
+            "confirmPayment": "Xác nhận đã thanh toán",
+            "ship": "Giao hàng",
+            "complete": "Hoàn tất đơn",
+            "cancel": "Huỷ đơn"
+        },
+        "confirmDialog": {
+            "confirm": {
+                "title": "Xác nhận đơn hàng",
+                "description": "Xác nhận đơn {{code}}? Đơn sẽ chuyển sang trạng thái Đã xác nhận."
+            },
+            "confirmPayment": {
+                "title": "Xác nhận đã thanh toán",
+                "description": "Xác nhận đơn {{code}} đã được thanh toán? Khóa học trong đơn sẽ được ghi danh cho khách."
+            },
+            "ship": {
+                "title": "Giao hàng",
+                "description": "Chuyển đơn {{code}} sang trạng thái Đang giao?"
+            },
+            "complete": {
+                "title": "Hoàn tất đơn hàng",
+                "description": "Hoàn tất đơn {{code}}? Đơn COD chưa thanh toán sẽ được ghi nhận đã thanh toán."
+            }
+        },
+        "cancelDialog": {
+            "title": "Huỷ đơn hàng",
+            "description": "Đơn bị huỷ sẽ hoàn lại tồn kho. Vui lòng nhập lý do huỷ."
+        },
+        "messages": {
+            "confirmSuccess": "Đã xác nhận đơn hàng.",
+            "confirmPaymentSuccess": "Đã xác nhận thanh toán.",
+            "shipSuccess": "Đơn hàng đang được giao.",
+            "completeSuccess": "Đã hoàn tất đơn hàng.",
+            "cancelSuccess": "Đã huỷ đơn hàng."
+        }
+    },
+    "enrollment": {
+        "fields": {
+            "username": "Tài khoản",
+            "course": "Khóa học",
+            "courseTitle": "Khóa học",
+            "orderCode": "Mã đơn",
+            "enrolledAt": "Ngày ghi danh",
+            "progress": "Tiến độ"
+        },
+        "filter": {
+            "keyword": "Tài khoản hoặc tên khóa học"
+        }
+    }
+}

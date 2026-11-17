@@ -1,0 +1,321 @@
+{
+    "brand": "PokéAcademy",
+    "nav": {
+        "cards": "Thẻ bài",
+        "courses": "Khóa học"
+    },
+    "auth": {
+        "login": "Đăng nhập",
+        "loginRequiredTitle": "Vui lòng đăng nhập",
+        "loginRequiredDescription": "Bạn cần đăng nhập để tiếp tục. Sau khi đăng nhập, bạn sẽ được đưa trở lại trang này."
+    },
+    "header": {
+        "searchPlaceholder": "Tìm thẻ bài...",
+        "toggleMenu": "Mở/đóng menu",
+        "switchLanguage": "Đổi ngôn ngữ",
+        "cart": "Giỏ hàng",
+        "account": "Tài khoản",
+        "myOrders": "Đơn của tôi",
+        "myCourses": "Khóa học của tôi",
+        "logout": "Đăng xuất"
+    },
+    "footer": {
+        "tagline": "Cửa hàng thẻ bài Pokémon TCG và học viện đào tạo trực tuyến dành cho người chơi và nhà sưu tầm.",
+        "authenticTitle": "Cam kết hàng chính hãng",
+        "authenticDescription": "Mọi sản phẩm đều được kiểm tra kỹ và mô tả đúng tình trạng thực tế trước khi giao.",
+        "contactTitle": "Liên hệ",
+        "contactEmail": "support@pokeacademy.vn",
+        "copyright": "© {{year}} PokéAcademy. Bảo lưu mọi quyền."
+    },
+    "common": {
+        "retry": "Thử lại",
+        "viewAll": "Xem tất cả",
+        "free": "Miễn phí",
+        "fromPrice": "từ {{price}}",
+        "inStock": "Còn hàng",
+        "outOfStock": "Hết hàng",
+        "increase": "Tăng số lượng",
+        "decrease": "Giảm số lượng"
+    },
+    "home": {
+        "heroBadge": "Thẻ bài chính hãng · Học viện trực tuyến",
+        "heroTitle": "Sưu tầm thẻ bài. Làm chủ cách chơi.",
+        "heroSubtitle": "Mua thẻ lẻ, hàng sealed và học cách chơi, sưu tầm, phân biệt thẻ thật giả cùng các huấn luyện viên giàu kinh nghiệm.",
+        "shopCards": "Mua thẻ ngay",
+        "browseCourses": "Khám phá khóa học",
+        "categories": "Danh mục",
+        "categorySingles": "Thẻ lẻ",
+        "categorySinglesHint": "Từng lá thẻ theo tình trạng",
+        "categorySealed": "Hàng sealed",
+        "categorySealedHint": "Booster, hộp, ETB, deck",
+        "categoryCourses": "Khóa học",
+        "categoryCoursesHint": "Chơi, sưu tầm, đầu tư",
+        "featuredCards": "Thẻ nổi bật",
+        "featuredCourses": "Khóa học nổi bật",
+        "trustAuthentic": "Hàng chính hãng",
+        "trustAuthenticHint": "Mô tả đúng tình trạng thực tế",
+        "trustShipping": "Giao hàng toàn quốc",
+        "trustShippingHint": "Đóng gói cẩn thận, bảo vệ thẻ",
+        "trustPayment": "Thanh toán linh hoạt",
+        "trustPaymentHint": "COD hoặc chuyển khoản VietQR",
+        "trustLearning": "Học mọi lúc",
+        "trustLearningHint": "Truy cập khóa học trọn đời"
+    },
+    "cards": {
+        "title": "Thẻ bài Pokémon",
+        "resultCount": "{{count}} sản phẩm"
+    },
+    "sort": {
+        "label": "Sắp xếp",
+        "newest": "Mới nhất",
+        "nameAsc": "Tên A → Z",
+        "priceAsc": "Giá thấp đến cao",
+        "priceDesc": "Giá cao đến thấp"
+    },
+    "filters": {
+        "title": "Bộ lọc",
+        "reset": "Đặt lại bộ lọc",
+        "type": "Loại sản phẩm",
+        "allTypes": "Tất cả loại",
+        "set": "Bộ thẻ",
+        "allSets": "Tất cả bộ thẻ",
+        "rarity": "Độ hiếm",
+        "condition": "Tình trạng",
+        "language": "Ngôn ngữ",
+        "price": "Khoảng giá (VND)",
+        "priceFrom": "Từ",
+        "priceTo": "Đến",
+        "applyPrice": "Áp dụng",
+        "inStockOnly": "Chỉ hiện hàng còn",
+        "level": "Trình độ",
+        "freeOnly": "Chỉ khóa học miễn phí"
+    },
+    "productType": {
+        "SINGLE": "Thẻ lẻ",
+        "SEALED": "Hàng sealed"
+    },
+    "rarity": {
+        "COMMON": "Phổ biến (Common)",
+        "UNCOMMON": "Không phổ biến (Uncommon)",
+        "RARE": "Hiếm (Rare)",
+        "DOUBLE_RARE": "Double Rare",
+        "ULTRA_RARE": "Ultra Rare",
+        "ILLUSTRATION_RARE": "Illustration Rare",
+        "SPECIAL_ILLUSTRATION_RARE": "Special Illustration Rare",
+        "HYPER_RARE": "Hyper Rare",
+        "PROMO": "Promo"
+    },
+    "sealedType": {
+        "BOOSTER_PACK": "Booster pack",
+        "BOOSTER_BOX": "Booster box",
+        "ELITE_TRAINER_BOX": "Elite Trainer Box",
+        "BOOSTER_BUNDLE": "Booster bundle",
+        "TIN": "Tin",
+        "DECK": "Deck",
+        "OTHER": "Khác"
+    },
+    "condition": {
+        "NM": "Near Mint (NM)",
+        "LP": "Lightly Played (LP)",
+        "MP": "Moderately Played (MP)",
+        "HP": "Heavily Played (HP)",
+        "DMG": "Damaged (DMG)",
+        "SEALED": "Nguyên seal"
+    },
+    "conditionHelp": {
+        "NM": "Gần như mới: không trầy xước đáng kể, viền và góc sắc nét.",
+        "LP": "Đã chơi nhẹ: có vài vết mòn rất nhỏ ở viền hoặc bề mặt.",
+        "MP": "Đã chơi vừa: mòn viền, trầy nhẹ hoặc nếp gấp nhỏ nhưng vẫn còn nguyên vẹn.",
+        "HP": "Đã chơi nhiều: hao mòn rõ rệt, trầy xước hoặc nếp gấp rõ ràng.",
+        "DMG": "Hư hỏng: rách, ướt, gập nặng hoặc hỏng cấu trúc. Phù hợp để sưu tầm giá rẻ."
+    },
+    "language": {
+        "EN": "Tiếng Anh",
+        "JP": "Tiếng Nhật",
+        "VI": "Tiếng Việt",
+        "KR": "Tiếng Hàn",
+        "CN": "Tiếng Trung"
+    },
+    "cardDetail": {
+        "backToList": "Quay lại danh sách thẻ",
+        "notFound": "Không tìm thấy sản phẩm này",
+        "selectVariant": "Chọn tình trạng và ngôn ngữ",
+        "condition": "Tình trạng",
+        "language": "Ngôn ngữ",
+        "price": "Giá",
+        "stock": "Tồn kho",
+        "onlyLeft": "Chỉ còn {{count}}",
+        "quantity": "Số lượng",
+        "buyNow": "Mua ngay",
+        "allOutOfStock": "Sản phẩm này hiện đã hết hàng.",
+        "description": "Mô tả",
+        "conditionGuideTitle": "Giải thích tình trạng thẻ"
+    },
+    "courses": {
+        "title": "Khóa học",
+        "subtitle": "Học chơi, sưu tầm và nhận biết thẻ thật giả cùng huấn luyện viên."
+    },
+    "level": {
+        "BEGINNER": "Cơ bản",
+        "INTERMEDIATE": "Trung cấp",
+        "ADVANCED": "Nâng cao"
+    },
+    "course": {
+        "lessonCount": "{{count}} bài học",
+        "minutes": "{{count}} phút",
+        "lessonsAndMinutes": "{{lessons}} bài · {{minutes}} phút",
+        "preview": "Xem thử"
+    },
+    "courseDetail": {
+        "notFound": "Không tìm thấy khóa học này",
+        "backToList": "Quay lại danh sách khóa học",
+        "about": "Giới thiệu khóa học",
+        "curriculum": "Nội dung khóa học",
+        "goToCourse": "Vào học",
+        "enrollFree": "Học miễn phí",
+        "enrolledToast": "Đã ghi danh khóa học",
+        "lifetimeAccess": "Truy cập trọn đời"
+    },
+    "lesson": {
+        "noContent": "Bài học chưa có nội dung",
+        "noVideo": "Bài học chưa có video",
+        "openVideo": "Mở video trong tab mới"
+    },
+    "cart": {
+        "title": "Giỏ hàng",
+        "add": "Thêm vào giỏ",
+        "addedToast": "Đã thêm vào giỏ hàng",
+        "courseAlreadyInCart": "Khóa học này đã có trong giỏ hàng",
+        "inCart": "Đã có trong giỏ",
+        "viewCart": "Xem giỏ hàng",
+        "emptyTitle": "Giỏ hàng của bạn đang trống",
+        "emptyDescription": "Hãy chọn vài lá thẻ hoặc một khóa học để bắt đầu.",
+        "courseLine": "Khóa học trực tuyến",
+        "fixedQuantity": "Số lượng: 1",
+        "remove": "Xóa khỏi giỏ",
+        "lineTotal": "Thành tiền",
+        "summary": "Tóm tắt đơn hàng",
+        "items": "Số sản phẩm",
+        "subtotal": "Tạm tính",
+        "shipping": "Phí vận chuyển",
+        "shippingAtCheckout": "Tính khi đặt hàng",
+        "checkout": "Thanh toán",
+        "continueShopping": "Tiếp tục mua sắm"
+    },
+    "checkout": {
+        "title": "Thanh toán",
+        "receiverSection": "Thông tin người nhận",
+        "receiverName": "Họ và tên",
+        "phone": "Số điện thoại",
+        "email": "Email",
+        "shippingSection": "Địa chỉ giao hàng",
+        "shippingAddress": "Địa chỉ",
+        "noShippingNeeded": "Đơn chỉ có khóa học trực tuyến nên không cần địa chỉ giao hàng.",
+        "noteSection": "Ghi chú",
+        "note": "Ghi chú cho đơn hàng",
+        "paymentSection": "Phương thức thanh toán",
+        "codHint": "Thanh toán bằng tiền mặt khi nhận hàng.",
+        "transferHint": "Sau khi đặt hàng, bạn sẽ nhận mã QR và thông tin chuyển khoản. Đơn được xác nhận khi shop đối soát thanh toán.",
+        "codUnavailable": "Đơn chỉ có khóa học không hỗ trợ thanh toán khi nhận hàng.",
+        "summary": "Đơn hàng của bạn",
+        "shippingFree": "Miễn phí",
+        "estimatedTotal": "Tạm tính tổng",
+        "placeOrder": "Đặt hàng",
+        "placing": "Đang đặt hàng...",
+        "priceNote": "Giá, phí vận chuyển và tổng tiền cuối cùng do hệ thống tính khi đặt hàng.",
+        "successToast": "Đặt hàng thành công",
+        "successToastDescription": "Mã đơn hàng của bạn là {{code}}",
+        "errors": {
+            "receiverRequired": "Vui lòng nhập họ và tên",
+            "receiverMax": "Họ và tên tối đa 200 ký tự",
+            "phoneRequired": "Vui lòng nhập số điện thoại",
+            "phoneInvalid": "Số điện thoại không hợp lệ (bắt đầu bằng 0 hoặc +84, gồm 10-11 số)",
+            "emailRequired": "Vui lòng nhập email",
+            "emailInvalid": "Email không hợp lệ",
+            "emailMax": "Email tối đa 200 ký tự",
+            "addressRequired": "Vui lòng nhập địa chỉ giao hàng",
+            "addressMax": "Địa chỉ tối đa 500 ký tự",
+            "noteMax": "Ghi chú tối đa 1000 ký tự"
+        }
+    },
+    "paymentMethod": {
+        "COD": "Thanh toán khi nhận hàng (COD)",
+        "BANK_TRANSFER": "Chuyển khoản ngân hàng (VietQR)"
+    },
+    "paymentStatus": {
+        "UNPAID": "Chưa thanh toán",
+        "PAID": "Đã thanh toán"
+    },
+    "orderStatus": {
+        "PENDING": "Chờ xử lý",
+        "CONFIRMED": "Đã xác nhận",
+        "SHIPPING": "Đang giao",
+        "COMPLETED": "Hoàn tất",
+        "CANCELLED": "Đã hủy"
+    },
+    "orderAction": {
+        "CREATE": "Tạo đơn hàng",
+        "CONFIRM": "Xác nhận đơn",
+        "CONFIRM_PAYMENT": "Xác nhận thanh toán",
+        "SHIP": "Giao hàng",
+        "COMPLETE": "Hoàn tất đơn",
+        "CANCEL": "Hủy đơn"
+    },
+    "itemType": {
+        "CARD": "Thẻ bài",
+        "COURSE": "Khóa học"
+    },
+    "orders": {
+        "title": "Đơn hàng của tôi",
+        "filterStatus": "Trạng thái",
+        "empty": "Bạn chưa có đơn hàng nào",
+        "itemCount": "{{count}} sản phẩm"
+    },
+    "orderDetail": {
+        "title": "Đơn hàng {{code}}",
+        "backToOrders": "Quay lại đơn hàng của tôi",
+        "notFound": "Không tìm thấy đơn hàng này",
+        "cancelOrder": "Hủy đơn hàng",
+        "keepOrder": "Giữ đơn hàng",
+        "cancelConfirmTitle": "Hủy đơn hàng này?",
+        "cancelConfirmDescription": "Đơn hàng sẽ bị hủy và hàng được hoàn lại kho. Thao tác này không thể hoàn tác.",
+        "cancelledToast": "Đã hủy đơn hàng",
+        "cancelReason": "Lý do hủy: {{reason}}",
+        "transferTitle": "Thanh toán bằng chuyển khoản",
+        "transferHint": "Quét mã QR hoặc chuyển khoản thủ công với đúng nội dung bên dưới để shop đối soát nhanh.",
+        "qrAlt": "Mã QR chuyển khoản",
+        "bank": "Ngân hàng",
+        "accountNo": "Số tài khoản",
+        "accountName": "Chủ tài khoản",
+        "amount": "Số tiền",
+        "transferContent": "Nội dung chuyển khoản",
+        "items": "Sản phẩm",
+        "total": "Tổng cộng",
+        "receiver": "Thông tin nhận hàng",
+        "paidAt": "Thanh toán lúc",
+        "history": "Lịch sử đơn hàng",
+        "goToMyCourses": "Đến khóa học của tôi"
+    },
+    "myCourses": {
+        "title": "Khóa học của tôi",
+        "empty": "Bạn chưa đăng ký khóa học nào",
+        "emptyDescription": "Khám phá các khóa học và bắt đầu học ngay hôm nay.",
+        "progress": "Tiến độ học",
+        "progressText": "{{completed}}/{{total}} bài · {{percent}}%",
+        "continue": "Tiếp tục học"
+    },
+    "learn": {
+        "backToMyCourses": "Khóa học của tôi",
+        "curriculum": "Nội dung khóa học",
+        "progress": "Tiến độ khóa học",
+        "progressText": "Hoàn thành {{percent}}%",
+        "previous": "Bài trước",
+        "next": "Bài sau",
+        "markComplete": "Đánh dấu hoàn thành",
+        "markIncomplete": "Bỏ đánh dấu hoàn thành",
+        "completedToast": "Đã đánh dấu hoàn thành bài học",
+        "noLessons": "Khóa học chưa có bài học",
+        "notEnrolledTitle": "Bạn chưa đăng ký khóa học này",
+        "notEnrolledDescription": "Hãy đăng ký hoặc mua khóa học để bắt đầu học."
+    }
+}

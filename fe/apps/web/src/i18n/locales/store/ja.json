@@ -1,0 +1,321 @@
+{
+    "brand": "PokéAcademy",
+    "nav": {
+        "cards": "カード",
+        "courses": "コース"
+    },
+    "auth": {
+        "login": "ログイン",
+        "loginRequiredTitle": "ログインしてください",
+        "loginRequiredDescription": "続行するにはログインが必要です。ログイン後、このページに戻ります。"
+    },
+    "header": {
+        "searchPlaceholder": "カードを検索...",
+        "toggleMenu": "メニューを開閉",
+        "switchLanguage": "言語を切り替え",
+        "cart": "カート",
+        "account": "アカウント",
+        "myOrders": "注文履歴",
+        "myCourses": "マイコース",
+        "logout": "ログアウト"
+    },
+    "footer": {
+        "tagline": "プレイヤーとコレクターのためのポケモンカードショップ＆オンラインアカデミー。",
+        "authenticTitle": "100% 正規品保証",
+        "authenticDescription": "すべての商品は発送前に丁寧に検品し、実際の状態どおりに記載しています。",
+        "contactTitle": "お問い合わせ",
+        "contactEmail": "support@pokeacademy.vn",
+        "copyright": "© {{year}} PokéAcademy. All rights reserved."
+    },
+    "common": {
+        "retry": "再試行",
+        "viewAll": "すべて見る",
+        "free": "無料",
+        "fromPrice": "{{price}}～",
+        "inStock": "在庫あり",
+        "outOfStock": "在庫切れ",
+        "increase": "数量を増やす",
+        "decrease": "数量を減らす"
+    },
+    "home": {
+        "heroBadge": "正規品カード · オンラインアカデミー",
+        "heroTitle": "カードを集めて、ゲームを極めよう。",
+        "heroSubtitle": "シングルカードや未開封商品を購入できるほか、経験豊富な講師からプレイ方法、コレクションのコツ、偽物の見分け方を学べます。",
+        "shopCards": "カードを買う",
+        "browseCourses": "コースを見る",
+        "categories": "カテゴリー",
+        "categorySingles": "シングルカード",
+        "categorySinglesHint": "状態別の単品カード",
+        "categorySealed": "未開封商品",
+        "categorySealedHint": "パック、ボックス、ETB、デッキ",
+        "categoryCourses": "コース",
+        "categoryCoursesHint": "プレイ・コレクション・投資",
+        "featuredCards": "おすすめカード",
+        "featuredCourses": "おすすめコース",
+        "trustAuthentic": "正規品",
+        "trustAuthenticHint": "実際の状態どおりに記載",
+        "trustShipping": "全国配送",
+        "trustShippingHint": "カードを守る丁寧な梱包",
+        "trustPayment": "柔軟なお支払い",
+        "trustPaymentHint": "代金引換またはVietQR振込",
+        "trustLearning": "いつでも学習",
+        "trustLearningHint": "コースは無期限で受講可能"
+    },
+    "cards": {
+        "title": "ポケモンカード",
+        "resultCount": "{{count}} 件の商品"
+    },
+    "sort": {
+        "label": "並び替え",
+        "newest": "新着順",
+        "nameAsc": "名前順 (A → Z)",
+        "priceAsc": "価格の安い順",
+        "priceDesc": "価格の高い順"
+    },
+    "filters": {
+        "title": "絞り込み",
+        "reset": "絞り込みをリセット",
+        "type": "商品タイプ",
+        "allTypes": "すべてのタイプ",
+        "set": "セット",
+        "allSets": "すべてのセット",
+        "rarity": "レアリティ",
+        "condition": "状態",
+        "language": "言語",
+        "price": "価格帯 (VND)",
+        "priceFrom": "最低",
+        "priceTo": "最高",
+        "applyPrice": "適用",
+        "inStockOnly": "在庫ありのみ",
+        "level": "レベル",
+        "freeOnly": "無料コースのみ"
+    },
+    "productType": {
+        "SINGLE": "シングルカード",
+        "SEALED": "未開封"
+    },
+    "rarity": {
+        "COMMON": "コモン",
+        "UNCOMMON": "アンコモン",
+        "RARE": "レア",
+        "DOUBLE_RARE": "ダブルレア",
+        "ULTRA_RARE": "ウルトラレア",
+        "ILLUSTRATION_RARE": "イラストレア",
+        "SPECIAL_ILLUSTRATION_RARE": "スペシャルイラストレア",
+        "HYPER_RARE": "ハイパーレア",
+        "PROMO": "プロモ"
+    },
+    "sealedType": {
+        "BOOSTER_PACK": "ブースターパック",
+        "BOOSTER_BOX": "ブースターボックス",
+        "ELITE_TRAINER_BOX": "エリートトレーナーボックス",
+        "BOOSTER_BUNDLE": "ブースターバンドル",
+        "TIN": "缶セット",
+        "DECK": "デッキ",
+        "OTHER": "その他"
+    },
+    "condition": {
+        "NM": "美品 (NM)",
+        "LP": "良品 (LP)",
+        "MP": "並品 (MP)",
+        "HP": "傷あり (HP)",
+        "DMG": "ダメージ (DMG)",
+        "SEALED": "未開封"
+    },
+    "conditionHelp": {
+        "NM": "ほぼ新品：目立つ傷がなく、フチや角もきれいな状態です。",
+        "LP": "軽い使用感：フチや表面にごく小さなスレが少しある状態です。",
+        "MP": "中程度の使用感：フチのスレ、軽い傷や小さな折れ目がありますが、欠損はない状態です。",
+        "HP": "強い使用感：はっきりとしたスレ、傷、目立つ折れ目がある状態です。",
+        "DMG": "ダメージあり：破れ、水濡れ、大きな折れ曲がり、構造的な損傷がある状態です。お手頃にコレクションしたい方向けです。"
+    },
+    "language": {
+        "EN": "英語",
+        "JP": "日本語",
+        "VI": "ベトナム語",
+        "KR": "韓国語",
+        "CN": "中国語"
+    },
+    "cardDetail": {
+        "backToList": "カード一覧に戻る",
+        "notFound": "商品が見つかりません",
+        "selectVariant": "状態と言語を選択",
+        "condition": "状態",
+        "language": "言語",
+        "price": "価格",
+        "stock": "在庫",
+        "onlyLeft": "残り {{count}} 点",
+        "quantity": "数量",
+        "buyNow": "今すぐ購入",
+        "allOutOfStock": "この商品は現在在庫切れです。",
+        "description": "商品説明",
+        "conditionGuideTitle": "カードの状態ガイド"
+    },
+    "courses": {
+        "title": "コース",
+        "subtitle": "講師と一緒に、プレイ方法、コレクションのコツ、本物と偽物の見分け方を学びましょう。"
+    },
+    "level": {
+        "BEGINNER": "初級",
+        "INTERMEDIATE": "中級",
+        "ADVANCED": "上級"
+    },
+    "course": {
+        "lessonCount": "{{count}} レッスン",
+        "minutes": "{{count}} 分",
+        "lessonsAndMinutes": "{{lessons}} レッスン · {{minutes}} 分",
+        "preview": "プレビュー"
+    },
+    "courseDetail": {
+        "notFound": "コースが見つかりません",
+        "backToList": "コース一覧に戻る",
+        "about": "このコースについて",
+        "curriculum": "カリキュラム",
+        "goToCourse": "コースへ進む",
+        "enrollFree": "無料で受講登録",
+        "enrolledToast": "このコースに受講登録しました",
+        "lifetimeAccess": "無期限で受講可能"
+    },
+    "lesson": {
+        "noContent": "このレッスンにはまだ内容がありません",
+        "noVideo": "このレッスンにはまだ動画がありません",
+        "openVideo": "動画を新しいタブで開く"
+    },
+    "cart": {
+        "title": "ショッピングカート",
+        "add": "カートに追加",
+        "addedToast": "カートに追加しました",
+        "courseAlreadyInCart": "このコースはすでにカートに入っています",
+        "inCart": "カートに追加済み",
+        "viewCart": "カートを見る",
+        "emptyTitle": "カートは空です",
+        "emptyDescription": "カードやコースを選んでお買い物を始めましょう。",
+        "courseLine": "オンラインコース",
+        "fixedQuantity": "数量：1",
+        "remove": "カートから削除",
+        "lineTotal": "小計",
+        "summary": "注文内容",
+        "items": "商品",
+        "subtotal": "小計",
+        "shipping": "送料",
+        "shippingAtCheckout": "注文時に計算されます",
+        "checkout": "購入手続きへ",
+        "continueShopping": "買い物を続ける"
+    },
+    "checkout": {
+        "title": "購入手続き",
+        "receiverSection": "お届け先情報",
+        "receiverName": "氏名",
+        "phone": "電話番号",
+        "email": "メールアドレス",
+        "shippingSection": "配送先住所",
+        "shippingAddress": "住所",
+        "noShippingNeeded": "ご注文はオンラインコースのみのため、配送先住所は不要です。",
+        "noteSection": "備考",
+        "note": "注文メモ",
+        "paymentSection": "お支払い方法",
+        "codHint": "商品お届け時に現金でお支払いください。",
+        "transferHint": "ご注文後、QRコードと振込情報が表示されます。ショップが入金を確認した時点で注文が確定します。",
+        "codUnavailable": "コースのみのご注文は代金引換をご利用いただけません。",
+        "summary": "ご注文内容",
+        "shippingFree": "無料",
+        "estimatedTotal": "合計（概算）",
+        "placeOrder": "注文を確定する",
+        "placing": "注文処理中...",
+        "priceNote": "価格、送料、最終的な合計金額は、注文時にシステムで計算されます。",
+        "successToast": "注文が完了しました",
+        "successToastDescription": "注文コードは {{code}} です",
+        "errors": {
+            "receiverRequired": "氏名を入力してください",
+            "receiverMax": "氏名は200文字以内で入力してください",
+            "phoneRequired": "電話番号を入力してください",
+            "phoneInvalid": "電話番号が無効です（0 または +84 で始まる10～11桁）",
+            "emailRequired": "メールアドレスを入力してください",
+            "emailInvalid": "メールアドレスが無効です",
+            "emailMax": "メールアドレスは200文字以内で入力してください",
+            "addressRequired": "配送先住所を入力してください",
+            "addressMax": "住所は500文字以内で入力してください",
+            "noteMax": "備考は1000文字以内で入力してください"
+        }
+    },
+    "paymentMethod": {
+        "COD": "代金引換 (COD)",
+        "BANK_TRANSFER": "銀行振込 (VietQR)"
+    },
+    "paymentStatus": {
+        "UNPAID": "未払い",
+        "PAID": "支払済み"
+    },
+    "orderStatus": {
+        "PENDING": "確認待ち",
+        "CONFIRMED": "確認済み",
+        "SHIPPING": "配送中",
+        "COMPLETED": "完了",
+        "CANCELLED": "キャンセル済み"
+    },
+    "orderAction": {
+        "CREATE": "注文作成",
+        "CONFIRM": "注文確認",
+        "CONFIRM_PAYMENT": "入金確認",
+        "SHIP": "発送",
+        "COMPLETE": "注文完了",
+        "CANCEL": "注文キャンセル"
+    },
+    "itemType": {
+        "CARD": "カード",
+        "COURSE": "コース"
+    },
+    "orders": {
+        "title": "注文履歴",
+        "filterStatus": "ステータス",
+        "empty": "注文はまだありません",
+        "itemCount": "{{count}} 点"
+    },
+    "orderDetail": {
+        "title": "注文 {{code}}",
+        "backToOrders": "注文履歴に戻る",
+        "notFound": "注文が見つかりません",
+        "cancelOrder": "注文をキャンセル",
+        "keepOrder": "注文を続ける",
+        "cancelConfirmTitle": "この注文をキャンセルしますか？",
+        "cancelConfirmDescription": "注文はキャンセルされ、商品は在庫に戻されます。この操作は取り消せません。",
+        "cancelledToast": "注文をキャンセルしました",
+        "cancelReason": "キャンセル理由：{{reason}}",
+        "transferTitle": "銀行振込でのお支払い",
+        "transferHint": "QRコードを読み取るか、下記の振込内容を正確に入力して手動でお振込みください。ショップでの照合がスムーズになります。",
+        "qrAlt": "銀行振込用QRコード",
+        "bank": "銀行",
+        "accountNo": "口座番号",
+        "accountName": "口座名義",
+        "amount": "金額",
+        "transferContent": "振込内容",
+        "items": "商品",
+        "total": "合計",
+        "receiver": "受取人",
+        "paidAt": "支払日時",
+        "history": "注文履歴",
+        "goToMyCourses": "マイコースへ"
+    },
+    "myCourses": {
+        "title": "マイコース",
+        "empty": "まだ受講登録したコースはありません",
+        "emptyDescription": "コースを見て、今日から学習を始めましょう。",
+        "progress": "学習の進捗",
+        "progressText": "{{completed}}/{{total}} レッスン · {{percent}}%",
+        "continue": "学習を続ける"
+    },
+    "learn": {
+        "backToMyCourses": "マイコース",
+        "curriculum": "カリキュラム",
+        "progress": "コースの進捗",
+        "progressText": "{{percent}}% 完了",
+        "previous": "前へ",
+        "next": "次へ",
+        "markComplete": "完了にする",
+        "markIncomplete": "未完了に戻す",
+        "completedToast": "レッスンを完了にしました",
+        "noLessons": "このコースにはまだレッスンがありません",
+        "notEnrolledTitle": "このコースに受講登録していません",
+        "notEnrolledDescription": "学習を始めるには、コースに受講登録するか購入してください。"
+    }
+}

@@ -1,0 +1,122 @@
+# Hạ tầng local cho PokéAcademy: PostgreSQL, Redis, Consul, Keycloak, MinIO.
+# BE (cổng 8200) và FE (cổng 8088) chạy trên máy host, kết nối qua localhost.
+#   1. Copy .env.example -> .env, điền giá trị.
+#   2. Copy docker/consul/consul-local.example.yml -> docker/consul/consul-local.yml, điền giá trị.
+#   3. (Tuỳ chọn) đặt DDL bảng sa_* vào docker/postgres/init/ với tên 10-*.sql.
+#   4. podman compose up -d   (hoặc docker compose up -d)
+# Image ghi đủ registry (docker.io/..., quay.io/...) để Podman không hỏi short-name.
+name: pokeacademy
+
+services:
+  postgres:
+    image: docker.io/library/postgres:16.4
+    container_name: core-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      # Script init chỉ chạy lần đầu (volume rỗng), theo thứ tự tên file.
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d
+      - ./docs/specs/FS-001-pokeacademy.sql:/docker-entrypoint-initdb.d/90-shop.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: docker.io/library/redis:7.4
+    container_name: core-redis
+    restart: unless-stopped
+    ports:
+      # Host 6380: cổng 6379 trên Windows hay bị Redis/Memurai cài sẵn chiếm.
+      - "6380:6379"
+    volumes:
+      - redis-data:/data
+
+  consul:
+    image: docker.io/hashicorp/consul:1.20
+    container_name: core-consul
+    restart: unless-stopped
+    command: agent -dev -client=0.0.0.0
+    ports:
+      - "8500:8500"
+    healthcheck:
+      test: ["CMD", "consul", "members"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Consul -dev lưu KV trong RAM: nạp lại cấu hình BE mỗi lần `docker compose up`.
+  consul-init:
+    image: docker.io/hashicorp/consul:1.20
+    container_name: core-consul-init
+    depends_on:
+      consul:
+        condition: service_healthy
+    environment:
+      CONSUL_HTTP_ADDR: http://consul:8500
+    volumes:
+      - ./docker/consul:/config:ro
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        if [ ! -f /config/consul-local.yml ]; then
+          echo "Thiếu docker/consul/consul-local.yml (copy từ consul-local.example.yml)"; exit 1
+        fi
+        # Tự chờ Consul: podman-compose có thể không đợi điều kiện service_healthy.
+        until consul members > /dev/null 2>&1; do sleep 1; done
+        consul kv put config/core-app,local/data @/config/consul-local.yml
+    restart: "no"
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.0
+    container_name: core-keycloak
+    restart: unless-stopped
+    # --import-realm nạp docker/keycloak/import/*.json; realm đã tồn tại thì bỏ qua.
+    command: start-dev --import-realm
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN_USER}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD}
+      # Placeholder ${PA_*} trong file realm được thay bằng các biến dưới đây
+      # (không dùng tiền tố KC_ vì Keycloak hiểu KC_* là option cấu hình của nó).
+      PA_REALM: ${KC_REALM}
+      PA_CLIENT_ID: ${KC_CLIENT_ID}
+      PA_CLIENT_SECRET: ${KC_CLIENT_SECRET}
+      PA_ADMIN_USERNAME: ${KC_APP_ADMIN_USERNAME}
+      PA_ADMIN_EMAIL: ${KC_APP_ADMIN_EMAIL}
+      PA_ADMIN_PASSWORD: ${KC_APP_ADMIN_PASSWORD}
+      PA_FE_URL: ${FE_URL}
+      PA_SAMPLE_CUSTOMER_PASSWORD: ${KC_SAMPLE_CUSTOMER_PASSWORD}
+    ports:
+      - "8080:8080"
+    volumes:
+      # Giữ realm/client/user giữa các lần khởi động lại (H2 file của start-dev).
+      - keycloak-data:/opt/keycloak/data
+      - ./docker/keycloak/import:/opt/keycloak/data/import:ro
+
+  minio:
+    # Tag minio/minio trên Docker Hub không kéo được (access denied) -> dùng bản build pgsty/minio.
+    image: docker.io/pgsty/minio:RELEASE.2026-08-04T00-00-00Z
+    container_name: core-minio
+    restart: unless-stopped
+    command: server /data --console-address :9001
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio-data:/data
+
+volumes:
+  postgres-data:
+  redis-data:
+  keycloak-data:
+  minio-data:

@@ -1,0 +1,48 @@
+{
+    "title": {
+        "list": "機能一覧"
+    },
+    "fields": {
+        "code": "ロールコード",
+        "name": "ロール名",
+        "appCode": "アプリコード"
+    },
+    "actions": {
+        "activeBulk": "有効化",
+        "inactiveBulk": "無効化",
+        "deleteBulk": "削除"
+    },
+    "placeholders": {
+        "name": "ロール名を入力",
+        "code": "ロールコードを入力"
+    },
+    "messages": {
+        "confirmActiveTitle": "ロール有効化の確認",
+        "confirmActive": "ロール「{{name}}」を有効化してもよろしいですか？",
+        "confirmInactiveTitle": "ロール無効化の確認",
+        "confirmInactive": "ロール「{{name}}」に属するすべてのアカウントが無効化されます。続行してもよろしいですか？",
+        "confirmDelete": "ロール「{{name}}」を削除してもよろしいですか？",
+        "createSuccess": "ロールを作成しました。",
+        "createError": "ロールの作成に失敗しました。",
+        "updateSuccess": "ロールを更新しました。",
+        "updateError": "ロールの更新に失敗しました。",
+        "deleteSuccess": "ロールを削除しました。",
+        "deleteError": "ロールの削除に失敗しました。",
+        "activeSuccess": "ロールを有効化しました。",
+        "activeError": "ロールの有効化に失敗しました。",
+        "inactiveSuccess": "ロールを無効化しました。",
+        "inactiveError": "ロールの無効化に失敗しました。",
+        "confirmActiveBulkTitle": "一括有効化の確認",
+        "confirmActiveBulk": "選択した{{count}}件のロールを有効化してもよろしいですか？",
+        "confirmInactiveBulkTitle": "一括無効化の確認",
+        "confirmInactiveBulk": "選択した{{count}}件のロールを無効化してもよろしいですか？",
+        "confirmDeleteBulkTitle": "一括削除の確認",
+        "confirmDeleteBulk": "選択した{{count}}件のロールを削除してもよろしいですか？",
+        "activeBulkSuccess": "一括有効化が完了しました。",
+        "inactiveBulkSuccess": "一括無効化が完了しました。",
+        "deleteBulkSuccess": "一括削除が完了しました。"
+    },
+    "errors": {
+        "permissionRequired": "ロールに権限を1つ以上選択してください。"
+    }
+}

@@ -1,0 +1,138 @@
+{
+    "actions": {
+        "addFunction": "機能を追加",
+        "addApi": "APIを追加"
+    },
+    "title": {
+        "createEmptyModule": "モジュールを新規作成",
+        "createEmptyGroup": "機能グループを新規作成",
+        "createEmptyMenu": "機能メニューを新規作成",
+        "createEmptyPage": "機能ページを新規作成",
+        "detailModule": "モジュール詳細",
+        "detailGroup": "機能グループ詳細",
+        "detailMenu": "機能メニュー詳細",
+        "detailPage": "機能ページ詳細"
+    },
+    "fields": {
+        "type": "機能種別",
+        "parentCode": "親機能",
+        "code": "機能コード",
+        "name": "機能名",
+        "foreignName": "外国語名",
+        "icon": "アイコン",
+        "sortOrder": "表示順",
+        "urlSegment": "URL",
+        "fullUrl": "完全URL",
+        "method": "メソッド",
+        "uri": "URI",
+        "pathFolder": "フォルダパス",
+        "description": "説明",
+        "status": "ステータス"
+    },
+    "typeLabels": {
+        "module": "機能モジュール",
+        "group": "機能グループ",
+        "menu": "機能メニュー",
+        "page": "機能ページ"
+    },
+    "buttonTypes": {
+        "export": "データをエクスポート",
+        "view": "表示",
+        "create": "新規作成",
+        "update": "更新",
+        "delete": "削除",
+        "active": "有効化",
+        "inactive": "無効化"
+    },
+    "tables": {
+        "columns": {
+            "buttonAction": "操作コード"
+        },
+        "functions": {
+            "title": "機能（{{count}}）",
+            "empty": "機能のレコードがありません",
+            "code": "機能コード",
+            "name": "機能名"
+        },
+        "apis": {
+            "title": "API（{{count}}）",
+            "empty": "APIのレコードがありません",
+            "code": "APIコード",
+            "name": "API名"
+        }
+    },
+    "placeholders": {
+        "name": "名称を入力",
+        "uri": "URIを入力"
+    },
+    "dialog": {
+        "createChildTitle": "作成する種類を選択",
+        "createChildDescription": "モジュールまたはグループの配下に、グループまたはメニューを作成できます。"
+    },
+    "messages": {
+        "unsupportedType": "サポートされていない種別です",
+        "confirmDelete": "「{{name}}」を削除してもよろしいですか？",
+        "confirmDeleteWithChildren": "「{{name}}」を削除すると、配下の{{count}}件の項目も削除されます。よろしいですか？",
+        "selectItemToViewDetail": "詳細を表示する機能を選択してください",
+        "createSuccess": "権限を作成しました。",
+        "createError": "権限を作成できませんでした",
+        "updateSuccess": "権限を更新しました。",
+        "updateError": "権限を更新できませんでした",
+        "deleteSuccess": "権限を削除しました。",
+        "deleteError": "権限を削除できませんでした",
+        "formInvalid": "保存する前に必須項目を確認してください",
+        "childRequired": "機能とAPIの必須項目をすべて入力してください",
+        "selectItemDescription": "左側のメニューツリーから項目を選択すると、詳細の表示や編集ができます。",
+        "exportSuccess": "権限をエクスポートしました",
+        "importSuccess": "権限をインポートしました",
+        "urlSegmentLeadingSlash": "パスは「/」で始める必要があります。",
+        "childSortOrderInvalid": "機能とAPIの表示順に負の値は指定できません。"
+    },
+    "import": {
+        "previewTitle": "変更内容のプレビュー",
+        "btnExport": "データをエクスポート",
+        "btnImport": "データをインポート",
+        "btnPreview": "プレビュー",
+        "btnApply": "適用",
+        "fileLabel": "移行元環境からエクスポートしたJSONファイル",
+        "fileRequired": "ファイルを選択してください",
+        "blockersTitle": "ブロッキングエラー - 適用できません",
+        "cutTitle": "解除されるロール割り当て",
+        "cutDescription": "権限がファイルに存在しなくなったため、{{count}}件のロール割り当てが解除されます。",
+        "renameTitle": "コード名変更の可能性",
+        "uriWarningsTitle": "システムに存在しないAPIを宣言している機能（適用は可能）",
+        "applyScopeHint": "チェックしたグループのみ適用されます。チェックしていないグループはスキップされ、現状のまま維持されます。",
+        "summary": {
+            "fileCount": "ファイル内",
+            "toAdd": "追加",
+            "toUpdate": "更新",
+            "toDelete": "削除"
+        },
+        "fields": {
+            "name": "名称",
+            "foreignName": "外国語名",
+            "parentCode": "親コード",
+            "appCode": "アプリコード",
+            "moduleCode": "モジュールコード",
+            "type": "種別",
+            "url": "URL",
+            "urlSegment": "URLセグメント",
+            "pathFolder": "フォルダパス",
+            "uri": "URI",
+            "method": "メソッド",
+            "buttonAction": "ボタン操作",
+            "icon": "アイコン",
+            "sortOrder": "表示順",
+            "description": "説明",
+            "status": "ステータス"
+        },
+        "emptyValue": "（空）",
+        "rolesAffected": "影響を受けるロール",
+        "noChangesTitle": "変更はありません",
+        "noChangesDescription": "現在のデータはファイルと一致しています。適用する内容はありません。",
+        "confirmTitle": "インポートの確認",
+        "confirmDescription": "権限を{{added}}件追加、{{updated}}件更新、{{deleted}}件削除します。続行してもよろしいですか？",
+        "confirmDescriptionWithCut": "権限を{{added}}件追加、{{updated}}件更新、{{deleted}}件削除し、{{cut}}件のロール割り当てを解除します。この操作は元に戻せません。続行してもよろしいですか？",
+        "supportFormats": "10MB以下のJSON（.json）ファイルのみ対応しています"
+    }
+}

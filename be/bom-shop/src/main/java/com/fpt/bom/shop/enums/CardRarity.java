@@ -1,0 +1,5 @@
+package com.fpt.bom.shop.enums;
+
+public enum CardRarity {
+    COMMON, UNCOMMON, RARE, DOUBLE_RARE, ULTRA_RARE, ILLUSTRATION_RARE, SPECIAL_ILLUSTRATION_RARE, HYPER_RARE, PROMO
+}

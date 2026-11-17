@@ -1,0 +1,34 @@
+{
+    "fields": {
+        "eventType": "イベント種別",
+        "subjectTemplate": "件名テンプレート",
+        "bodyTemplate": "本文テンプレート",
+        "variables": "使用可能な変数",
+        "variablesHint": "変数をクリックするとすぐにコピーできます"
+    },
+    "messages": {
+        "updateSuccess": "メールテンプレートを更新しました",
+        "confirmActiveTitle": "有効化の確認",
+        "confirmActive": "メールテンプレート「{{name}}」を有効化してもよろしいですか？",
+        "confirmInactiveTitle": "無効化の確認",
+        "confirmInactive": "メールテンプレート「{{name}}」を無効化してもよろしいですか？",
+        "activeSuccess": "メールテンプレートを有効化しました。",
+        "inactiveSuccess": "メールテンプレートを無効化しました。",
+        "subjectRequired": "件名テンプレートは必須です",
+        "bodyRequired": "本文テンプレートは必須です",
+        "unsupportedVariables": "次の変数はこのイベントではサポートされていません：{{vars}}",
+        "copied": "変数 {{token}} をクリップボードにコピーしました",
+        "copyFailed": "コピーに失敗しました",
+        "clickToCopy": "クリックしてコピー",
+        "confirmActiveBulkTitle": "一括有効化の確認",
+        "confirmActiveBulk": "選択した{{count}}件のメールテンプレートを有効化してもよろしいですか？",
+        "confirmInactiveBulkTitle": "一括無効化の確認",
+        "confirmInactiveBulk": "選択した{{count}}件のメールテンプレートを無効化してもよろしいですか？",
+        "activeBulkSuccess": "一括有効化が完了しました。",
+        "inactiveBulkSuccess": "一括無効化が完了しました。"
+    },
+    "actions": {
+        "activeBulk": "有効化",
+        "inactiveBulk": "無効化"
+    }
+}

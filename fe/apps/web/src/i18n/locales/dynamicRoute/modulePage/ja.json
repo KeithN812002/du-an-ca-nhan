@@ -1,0 +1,12 @@
+{
+    "greetingPrefix": "こんにちは、",
+    "systemTitle": "管理システム",
+    "selectModuleTitle": "機能モジュールを選択",
+    "selectModuleDescription": "システムにアクセスするモジュールを選択してください",
+    "items": {
+        "sa": "システム"
+    },
+    "accessDeniedTitle": "システムへのアクセス権がありません",
+    "accessDeniedDescription": "お使いのアカウントにはシステムへのアクセス権が付与されていません。アクセス権の付与とサポートについては管理者にお問い合わせください。",
+    "backToLogin": "ログインページに戻る"
+}

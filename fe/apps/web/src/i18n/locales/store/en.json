@@ -1,0 +1,321 @@
+{
+    "brand": "PokéAcademy",
+    "nav": {
+        "cards": "Cards",
+        "courses": "Courses"
+    },
+    "auth": {
+        "login": "Log in",
+        "loginRequiredTitle": "Please log in",
+        "loginRequiredDescription": "You need to log in to continue. After logging in you will come back to this page."
+    },
+    "header": {
+        "searchPlaceholder": "Search cards...",
+        "toggleMenu": "Toggle menu",
+        "switchLanguage": "Switch language",
+        "cart": "Cart",
+        "account": "Account",
+        "myOrders": "My orders",
+        "myCourses": "My courses",
+        "logout": "Log out"
+    },
+    "footer": {
+        "tagline": "Pokémon TCG card shop and online academy for players and collectors.",
+        "authenticTitle": "100% authentic guarantee",
+        "authenticDescription": "Every item is carefully checked and described by its real condition before shipping.",
+        "contactTitle": "Contact",
+        "contactEmail": "support@pokeacademy.vn",
+        "copyright": "© {{year}} PokéAcademy. All rights reserved."
+    },
+    "common": {
+        "retry": "Retry",
+        "viewAll": "View all",
+        "free": "Free",
+        "fromPrice": "from {{price}}",
+        "inStock": "In stock",
+        "outOfStock": "Out of stock",
+        "increase": "Increase quantity",
+        "decrease": "Decrease quantity"
+    },
+    "home": {
+        "heroBadge": "Authentic cards · Online academy",
+        "heroTitle": "Collect the cards. Master the game.",
+        "heroSubtitle": "Shop singles and sealed products, and learn to play, collect and spot fakes with experienced coaches.",
+        "shopCards": "Shop cards",
+        "browseCourses": "Browse courses",
+        "categories": "Categories",
+        "categorySingles": "Single cards",
+        "categorySinglesHint": "Individual cards by condition",
+        "categorySealed": "Sealed products",
+        "categorySealedHint": "Boosters, boxes, ETBs, decks",
+        "categoryCourses": "Courses",
+        "categoryCoursesHint": "Play, collect, invest",
+        "featuredCards": "Featured cards",
+        "featuredCourses": "Featured courses",
+        "trustAuthentic": "Authentic products",
+        "trustAuthenticHint": "Described by real condition",
+        "trustShipping": "Nationwide shipping",
+        "trustShippingHint": "Carefully packed to protect cards",
+        "trustPayment": "Flexible payment",
+        "trustPaymentHint": "Cash on delivery or VietQR transfer",
+        "trustLearning": "Learn anytime",
+        "trustLearningHint": "Lifetime course access"
+    },
+    "cards": {
+        "title": "Pokémon cards",
+        "resultCount": "{{count}} products"
+    },
+    "sort": {
+        "label": "Sort by",
+        "newest": "Newest",
+        "nameAsc": "Name A → Z",
+        "priceAsc": "Price: low to high",
+        "priceDesc": "Price: high to low"
+    },
+    "filters": {
+        "title": "Filters",
+        "reset": "Reset filters",
+        "type": "Product type",
+        "allTypes": "All types",
+        "set": "Card set",
+        "allSets": "All sets",
+        "rarity": "Rarity",
+        "condition": "Condition",
+        "language": "Language",
+        "price": "Price range (VND)",
+        "priceFrom": "From",
+        "priceTo": "To",
+        "applyPrice": "Apply",
+        "inStockOnly": "In stock only",
+        "level": "Level",
+        "freeOnly": "Free courses only"
+    },
+    "productType": {
+        "SINGLE": "Single card",
+        "SEALED": "Sealed"
+    },
+    "rarity": {
+        "COMMON": "Common",
+        "UNCOMMON": "Uncommon",
+        "RARE": "Rare",
+        "DOUBLE_RARE": "Double Rare",
+        "ULTRA_RARE": "Ultra Rare",
+        "ILLUSTRATION_RARE": "Illustration Rare",
+        "SPECIAL_ILLUSTRATION_RARE": "Special Illustration Rare",
+        "HYPER_RARE": "Hyper Rare",
+        "PROMO": "Promo"
+    },
+    "sealedType": {
+        "BOOSTER_PACK": "Booster pack",
+        "BOOSTER_BOX": "Booster box",
+        "ELITE_TRAINER_BOX": "Elite Trainer Box",
+        "BOOSTER_BUNDLE": "Booster bundle",
+        "TIN": "Tin",
+        "DECK": "Deck",
+        "OTHER": "Other"
+    },
+    "condition": {
+        "NM": "Near Mint (NM)",
+        "LP": "Lightly Played (LP)",
+        "MP": "Moderately Played (MP)",
+        "HP": "Heavily Played (HP)",
+        "DMG": "Damaged (DMG)",
+        "SEALED": "Sealed"
+    },
+    "conditionHelp": {
+        "NM": "Almost new: no notable scratches, sharp edges and corners.",
+        "LP": "Lightly played: a few very small marks of wear on the edges or surface.",
+        "MP": "Moderately played: edge wear, light scratches or minor creases but fully intact.",
+        "HP": "Heavily played: obvious wear, scratches or visible creases.",
+        "DMG": "Damaged: torn, wet, heavily bent or structurally damaged. Fine for budget collecting."
+    },
+    "language": {
+        "EN": "English",
+        "JP": "Japanese",
+        "VI": "Vietnamese",
+        "KR": "Korean",
+        "CN": "Chinese"
+    },
+    "cardDetail": {
+        "backToList": "Back to cards",
+        "notFound": "This product could not be found",
+        "selectVariant": "Choose condition and language",
+        "condition": "Condition",
+        "language": "Language",
+        "price": "Price",
+        "stock": "Stock",
+        "onlyLeft": "Only {{count}} left",
+        "quantity": "Quantity",
+        "buyNow": "Buy now",
+        "allOutOfStock": "This product is currently out of stock.",
+        "description": "Description",
+        "conditionGuideTitle": "Card condition guide"
+    },
+    "courses": {
+        "title": "Courses",
+        "subtitle": "Learn to play, collect and tell real cards from fakes with coaches."
+    },
+    "level": {
+        "BEGINNER": "Beginner",
+        "INTERMEDIATE": "Intermediate",
+        "ADVANCED": "Advanced"
+    },
+    "course": {
+        "lessonCount": "{{count}} lessons",
+        "minutes": "{{count}} min",
+        "lessonsAndMinutes": "{{lessons}} lessons · {{minutes}} min",
+        "preview": "Preview"
+    },
+    "courseDetail": {
+        "notFound": "This course could not be found",
+        "backToList": "Back to courses",
+        "about": "About this course",
+        "curriculum": "Curriculum",
+        "goToCourse": "Go to course",
+        "enrollFree": "Enroll for free",
+        "enrolledToast": "You are enrolled in this course",
+        "lifetimeAccess": "Lifetime access"
+    },
+    "lesson": {
+        "noContent": "This lesson has no content yet",
+        "noVideo": "This lesson has no video yet",
+        "openVideo": "Open the video in a new tab"
+    },
+    "cart": {
+        "title": "Shopping cart",
+        "add": "Add to cart",
+        "addedToast": "Added to cart",
+        "courseAlreadyInCart": "This course is already in your cart",
+        "inCart": "In your cart",
+        "viewCart": "View cart",
+        "emptyTitle": "Your cart is empty",
+        "emptyDescription": "Pick some cards or a course to get started.",
+        "courseLine": "Online course",
+        "fixedQuantity": "Quantity: 1",
+        "remove": "Remove from cart",
+        "lineTotal": "Line total",
+        "summary": "Order summary",
+        "items": "Items",
+        "subtotal": "Subtotal",
+        "shipping": "Shipping",
+        "shippingAtCheckout": "Calculated when ordering",
+        "checkout": "Checkout",
+        "continueShopping": "Continue shopping"
+    },
+    "checkout": {
+        "title": "Checkout",
+        "receiverSection": "Receiver details",
+        "receiverName": "Full name",
+        "phone": "Phone number",
+        "email": "Email",
+        "shippingSection": "Shipping address",
+        "shippingAddress": "Address",
+        "noShippingNeeded": "Your order only has online courses, so no shipping address is needed.",
+        "noteSection": "Note",
+        "note": "Order note",
+        "paymentSection": "Payment method",
+        "codHint": "Pay in cash when the parcel is delivered.",
+        "transferHint": "After ordering you will get a QR code and the transfer details. The order is confirmed once the shop verifies the payment.",
+        "codUnavailable": "Course-only orders cannot be paid on delivery.",
+        "summary": "Your order",
+        "shippingFree": "Free",
+        "estimatedTotal": "Estimated total",
+        "placeOrder": "Place order",
+        "placing": "Placing order...",
+        "priceNote": "Prices, shipping and the final total are calculated by the system when you place the order.",
+        "successToast": "Order placed",
+        "successToastDescription": "Your order code is {{code}}",
+        "errors": {
+            "receiverRequired": "Please enter the full name",
+            "receiverMax": "Full name can be at most 200 characters",
+            "phoneRequired": "Please enter the phone number",
+            "phoneInvalid": "Invalid phone number (start with 0 or +84, 10-11 digits)",
+            "emailRequired": "Please enter the email",
+            "emailInvalid": "Invalid email address",
+            "emailMax": "Email can be at most 200 characters",
+            "addressRequired": "Please enter a shipping address",
+            "addressMax": "Address can be at most 500 characters",
+            "noteMax": "Note can be at most 1000 characters"
+        }
+    },
+    "paymentMethod": {
+        "COD": "Cash on delivery (COD)",
+        "BANK_TRANSFER": "Bank transfer (VietQR)"
+    },
+    "paymentStatus": {
+        "UNPAID": "Unpaid",
+        "PAID": "Paid"
+    },
+    "orderStatus": {
+        "PENDING": "Pending",
+        "CONFIRMED": "Confirmed",
+        "SHIPPING": "Shipping",
+        "COMPLETED": "Completed",
+        "CANCELLED": "Cancelled"
+    },
+    "orderAction": {
+        "CREATE": "Order created",
+        "CONFIRM": "Order confirmed",
+        "CONFIRM_PAYMENT": "Payment confirmed",
+        "SHIP": "Shipped",
+        "COMPLETE": "Order completed",
+        "CANCEL": "Order cancelled"
+    },
+    "itemType": {
+        "CARD": "Card",
+        "COURSE": "Course"
+    },
+    "orders": {
+        "title": "My orders",
+        "filterStatus": "Status",
+        "empty": "You have no orders yet",
+        "itemCount": "{{count}} items"
+    },
+    "orderDetail": {
+        "title": "Order {{code}}",
+        "backToOrders": "Back to my orders",
+        "notFound": "This order could not be found",
+        "cancelOrder": "Cancel order",
+        "keepOrder": "Keep order",
+        "cancelConfirmTitle": "Cancel this order?",
+        "cancelConfirmDescription": "The order will be cancelled and the items returned to stock. This cannot be undone.",
+        "cancelledToast": "Order cancelled",
+        "cancelReason": "Cancellation reason: {{reason}}",
+        "transferTitle": "Pay by bank transfer",
+        "transferHint": "Scan the QR code or transfer manually with the exact content below so the shop can match it quickly.",
+        "qrAlt": "Bank transfer QR code",
+        "bank": "Bank",
+        "accountNo": "Account number",
+        "accountName": "Account holder",
+        "amount": "Amount",
+        "transferContent": "Transfer content",
+        "items": "Items",
+        "total": "Total",
+        "receiver": "Receiver",
+        "paidAt": "Paid at",
+        "history": "Order history",
+        "goToMyCourses": "Go to my courses"
+    },
+    "myCourses": {
+        "title": "My courses",
+        "empty": "You have not enrolled in any course yet",
+        "emptyDescription": "Browse the courses and start learning today.",
+        "progress": "Learning progress",
+        "progressText": "{{completed}}/{{total}} lessons · {{percent}}%",
+        "continue": "Continue learning"
+    },
+    "learn": {
+        "backToMyCourses": "My courses",
+        "curriculum": "Curriculum",
+        "progress": "Course progress",
+        "progressText": "{{percent}}% complete",
+        "previous": "Previous",
+        "next": "Next",
+        "markComplete": "Mark as complete",
+        "markIncomplete": "Mark as incomplete",
+        "completedToast": "Lesson marked as complete",
+        "noLessons": "This course has no lessons yet",
+        "notEnrolledTitle": "You are not enrolled in this course",
+        "notEnrolledDescription": "Enroll in or buy the course to start learning."
+    }
+}

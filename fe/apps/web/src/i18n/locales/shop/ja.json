@@ -1,0 +1,316 @@
+{
+    "common": {
+        "keyword": "キーワード"
+    },
+    "enums": {
+        "publishStatus": {
+            "DRAFT": "下書き",
+            "PUBLISHED": "公開",
+            "HIDDEN": "非公開"
+        },
+        "productType": {
+            "SINGLE": "シングルカード",
+            "SEALED": "未開封商品"
+        },
+        "cardRarity": {
+            "COMMON": "コモン",
+            "UNCOMMON": "アンコモン",
+            "RARE": "レア",
+            "DOUBLE_RARE": "ダブルレア",
+            "ULTRA_RARE": "ウルトラレア",
+            "ILLUSTRATION_RARE": "イラストレア",
+            "SPECIAL_ILLUSTRATION_RARE": "スペシャルイラストレア",
+            "HYPER_RARE": "ハイパーレア",
+            "PROMO": "プロモ"
+        },
+        "sealedType": {
+            "BOOSTER_PACK": "ブースターパック",
+            "BOOSTER_BOX": "ブースターボックス",
+            "ELITE_TRAINER_BOX": "エリートトレーナーボックス",
+            "BOOSTER_BUNDLE": "ブースターバンドル",
+            "TIN": "缶セット",
+            "DECK": "デッキ",
+            "OTHER": "その他"
+        },
+        "cardCondition": {
+            "NM": "美品 (NM)",
+            "LP": "良品 (LP)",
+            "MP": "並品 (MP)",
+            "HP": "傷あり (HP)",
+            "DMG": "ダメージ (DMG)",
+            "SEALED": "未開封"
+        },
+        "cardLanguage": {
+            "EN": "英語",
+            "JP": "日本語",
+            "VI": "ベトナム語",
+            "KR": "韓国語",
+            "CN": "中国語"
+        },
+        "courseLevel": {
+            "BEGINNER": "初級",
+            "INTERMEDIATE": "中級",
+            "ADVANCED": "上級"
+        },
+        "lessonType": {
+            "VIDEO": "動画",
+            "TEXT": "テキスト"
+        },
+        "orderStatus": {
+            "PENDING": "確認待ち",
+            "CONFIRMED": "確認済み",
+            "SHIPPING": "配送中",
+            "COMPLETED": "完了",
+            "CANCELLED": "キャンセル済み"
+        },
+        "paymentStatus": {
+            "UNPAID": "未払い",
+            "PAID": "支払済み"
+        },
+        "paymentMethod": {
+            "COD": "代金引換 (COD)",
+            "BANK_TRANSFER": "銀行振込"
+        },
+        "enrollmentStatus": {
+            "ACTIVE": "有効",
+            "REVOKED": "取り消し済み"
+        },
+        "orderItemType": {
+            "CARD": "カード",
+            "COURSE": "コース"
+        },
+        "orderAction": {
+            "CREATE": "注文作成",
+            "CONFIRM": "注文確認",
+            "CONFIRM_PAYMENT": "入金確認",
+            "SHIP": "発送",
+            "COMPLETE": "注文完了",
+            "CANCEL": "注文キャンセル"
+        },
+        "orderSource": {
+            "CUSTOMER": "顧客",
+            "ADMIN": "管理者"
+        }
+    },
+    "cardSet": {
+        "fields": {
+            "code": "セットコード",
+            "name": "セット名",
+            "series": "シリーズ",
+            "releaseDate": "発売日",
+            "logoUrl": "ロゴURL",
+            "productCount": "商品数"
+        },
+        "filter": {
+            "keyword": "セットコードまたはセット名"
+        },
+        "messages": {
+            "createSuccess": "セットを追加しました。",
+            "updateSuccess": "セットを更新しました。",
+            "deleteSuccess": "セットを削除しました。",
+            "confirmDelete": "セット「{{name}}」を削除しますか？商品が残っているセットは削除できません。"
+        },
+        "validation": {
+            "codePattern": "セットコードには英大文字、数字、ハイフンのみ使用できます。"
+        }
+    },
+    "product": {
+        "fields": {
+            "image": "画像",
+            "code": "商品コード",
+            "name": "商品名",
+            "productType": "商品タイプ",
+            "cardSet": "セット",
+            "cardNumber": "カード番号",
+            "rarity": "レアリティ",
+            "sealedType": "未開封商品の種類",
+            "imageUrl": "画像URL",
+            "description": "説明",
+            "isFeatured": "ホームページに掲載",
+            "minPrice": "最安値",
+            "totalStock": "在庫"
+        },
+        "sections": {
+            "info": "商品情報",
+            "skus": "SKU"
+        },
+        "sku": {
+            "cardCondition": "状態",
+            "language": "言語",
+            "price": "価格 (VND)",
+            "stockQty": "在庫",
+            "empty": "SKUがありません。SKUを1件以上追加してください。"
+        },
+        "actions": {
+            "addSku": "SKUを追加",
+            "removeSku": "SKUを削除"
+        },
+        "filter": {
+            "keyword": "コード、商品名またはカード番号"
+        },
+        "messages": {
+            "createSuccess": "商品を追加しました。",
+            "updateSuccess": "商品を更新しました。",
+            "deleteSuccess": "商品を削除しました。",
+            "confirmDelete": "商品「{{name}}」を削除しますか？削除できるのは下書きのみです。"
+        },
+        "validation": {
+            "skuRequired": "商品にはSKUが1件以上必要です。",
+            "skuDuplicate": "SKU（状態 + 言語）が重複しています。",
+            "conditionInvalid": "SKUの状態が商品タイプと一致しません。"
+        }
+    },
+    "course": {
+        "fields": {
+            "thumbnail": "サムネイル",
+            "code": "コースコード",
+            "title": "コース名",
+            "slug": "スラッグ",
+            "summary": "概要",
+            "description": "説明",
+            "level": "レベル",
+            "price": "価格 (VND)",
+            "listPrice": "定価 (VND)",
+            "thumbnailUrl": "サムネイルURL",
+            "instructorName": "講師",
+            "isFeatured": "ホームページに掲載",
+            "lessonCount": "レッスン数",
+            "enrollmentCount": "受講者数"
+        },
+        "tabs": {
+            "info": "基本情報",
+            "curriculum": "カリキュラム"
+        },
+        "sections": {
+            "curriculum": "カリキュラム",
+            "empty": "セクションがありません。最初のセクションを追加してください。"
+        },
+        "section": {
+            "title": "セクション",
+            "emptyLessons": "このセクションにはまだレッスンがありません。"
+        },
+        "lesson": {
+            "title": "レッスン名",
+            "lessonType": "レッスンタイプ",
+            "videoUrl": "動画URL",
+            "content": "内容",
+            "durationMinutes": "所要時間（分）",
+            "isPreview": "無料プレビュー"
+        },
+        "actions": {
+            "addSection": "セクションを追加",
+            "addLesson": "レッスンを追加",
+            "moveUp": "上へ移動",
+            "moveDown": "下へ移動",
+            "removeSection": "セクションを削除",
+            "removeLesson": "レッスンを削除"
+        },
+        "hints": {
+            "slug": "タイトルから自動生成されます。英小文字、数字、ハイフンのみ使用できます。"
+        },
+        "filter": {
+            "keyword": "コースコードまたはコース名"
+        },
+        "messages": {
+            "createSuccess": "コースを追加しました。",
+            "updateSuccess": "コースを更新しました。",
+            "deleteSuccess": "コースを削除しました。",
+            "confirmDelete": "コース「{{name}}」を削除しますか？削除できるのは下書きのみです。",
+            "confirmRemoveSection": "セクション「{{name}}」と、そのレッスン{{count}}件を削除しますか？変更は保存後に反映されます。"
+        },
+        "validation": {
+            "slugPattern": "スラッグには英小文字、数字、ハイフンのみ使用できます。",
+            "listPriceInvalid": "定価は価格以上である必要があります。",
+            "publishNoLesson": "コースを公開するには、レッスンが1件以上必要です。",
+            "videoUrlInvalid": "動画URLは http:// または https:// で始まる必要があります。"
+        }
+    },
+    "order": {
+        "fields": {
+            "code": "注文コード",
+            "customerUsername": "顧客アカウント",
+            "receiverName": "受取人",
+            "phone": "電話番号",
+            "email": "メールアドレス",
+            "shippingAddress": "配送先住所",
+            "note": "備考",
+            "itemCount": "明細数",
+            "subtotal": "小計",
+            "shippingFee": "送料",
+            "total": "合計",
+            "paymentMethod": "支払方法",
+            "paymentStatus": "支払状況",
+            "paidAt": "支払日時",
+            "cancelReason": "キャンセル理由"
+        },
+        "sections": {
+            "receiver": "配送情報",
+            "payment": "支払い",
+            "items": "注文明細（{{count}}）",
+            "history": "注文履歴"
+        },
+        "item": {
+            "image": "画像",
+            "name": "名称",
+            "detail": "詳細",
+            "type": "種類",
+            "unitPrice": "単価",
+            "quantity": "数量",
+            "lineTotal": "小計"
+        },
+        "history": {
+            "empty": "履歴はまだありません。"
+        },
+        "filter": {
+            "keyword": "注文コード、受取人、電話番号またはアカウント"
+        },
+        "actions": {
+            "confirmPayment": "入金を確認",
+            "ship": "発送",
+            "complete": "注文を完了",
+            "cancel": "注文をキャンセル"
+        },
+        "confirmDialog": {
+            "confirm": {
+                "title": "注文の確認",
+                "description": "注文 {{code}} を確認しますか？ステータスが「確認済み」に変わります。"
+            },
+            "confirmPayment": {
+                "title": "入金の確認",
+                "description": "注文 {{code}} の入金を確認しますか？注文内のコースは顧客に受講登録されます。"
+            },
+            "ship": {
+                "title": "注文の発送",
+                "description": "注文 {{code}} を「配送中」に変更しますか？"
+            },
+            "complete": {
+                "title": "注文の完了",
+                "description": "注文 {{code}} を完了しますか？未払いの代金引換注文は支払済みとして記録されます。"
+            }
+        },
+        "cancelDialog": {
+            "title": "注文のキャンセル",
+            "description": "キャンセルされた注文の在庫は戻されます。キャンセル理由を入力してください。"
+        },
+        "messages": {
+            "confirmSuccess": "注文を確認しました。",
+            "confirmPaymentSuccess": "入金を確認しました。",
+            "shipSuccess": "注文を発送しました。",
+            "completeSuccess": "注文を完了しました。",
+            "cancelSuccess": "注文をキャンセルしました。"
+        }
+    },
+    "enrollment": {
+        "fields": {
+            "username": "アカウント",
+            "course": "コース",
+            "courseTitle": "コース",
+            "orderCode": "注文コード",
+            "enrolledAt": "受講登録日時",
+            "progress": "進捗"
+        },
+        "filter": {
+            "keyword": "アカウントまたはコース名"
+        }
+    }
+}
