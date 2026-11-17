@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from '@tanstack/react-router'
 import {
     BookOpen,
+    Check,
     GraduationCap,
     LogIn,
     LogOut,
@@ -30,9 +31,6 @@ export function StoreHeader() {
     const navigate = useNavigate()
     const { isLoggedIn, login, logout } = useStoreSession()
     const { language, availableLocales, changeLanguage } = useLanguage()
-    // Nút ngôn ngữ xoay vòng qua mọi locale đã đăng ký
-    const languageIndex = availableLocales.findIndex(locale => locale.code === language)
-    const nextLanguage = availableLocales[(languageIndex + 1) % availableLocales.length].code
     const cartCount = useCartStore(state => getCartCount(state.lines))
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
 
@@ -108,14 +106,22 @@ export function StoreHeader() {
                 </div>
 
                 <div className="ml-auto flex items-center gap-1 md:ml-0">
-                    <Button
-                        variant="ghost"
-                        size="icon"
-                        aria-label={t('store.header.switchLanguage')}
-                        onPress={() => changeLanguage(nextLanguage)}
-                    >
-                        <span className="text-xs font-bold uppercase">{language}</span>
-                    </Button>
+                    <MenuTrigger>
+                        <Button variant="ghost" size="icon" aria-label={t('store.header.switchLanguage')}>
+                            <span className="text-xs font-bold uppercase">{language}</span>
+                        </Button>
+                        <MenuPopover>
+                            <Menu>
+                                {availableLocales.map(locale => (
+                                    <MenuItem key={locale.code} onAction={() => changeLanguage(locale.code)}>
+                                        <span className="text-base">{locale.flag}</span>
+                                        <span className="flex-1">{locale.name}</span>
+                                        {language === locale.code && <Check className="size-4" />}
+                                    </MenuItem>
+                                ))}
+                            </Menu>
+                        </MenuPopover>
+                    </MenuTrigger>
 
                     <Link
                         to="/store/cart"
