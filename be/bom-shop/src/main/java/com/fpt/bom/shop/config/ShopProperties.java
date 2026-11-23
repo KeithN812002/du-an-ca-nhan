@@ -19,10 +19,21 @@ public class ShopProperties {
 
     private Payment payment = new Payment();
 
+    private Chat chat = new Chat();
+
     @Data
     public static class Payment {
         private String bankCode;
         private String accountNo;
         private String accountName;
+    }
+
+    /** Storefront chatbot; disabled while {@code apiKey} is blank. */
+    @Data
+    public static class Chat {
+        private String apiKey;
+        private String model = "claude-haiku-5-5";
+        /** Upper bound on model/tool round trips per chat request. */
+        private int maxToolRounds = 5;
     }
 }

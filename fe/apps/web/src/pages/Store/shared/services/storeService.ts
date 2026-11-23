@@ -14,6 +14,7 @@ import type {
     ProductSearchParams,
     StoreCardSet,
     StoreCourse,
+    StoreChatRequest,
     StoreCourseDetail,
     StoreOrderDetail,
     StoreProduct,
@@ -64,6 +65,11 @@ export const searchPublicCourses = async (params: CourseSearchParams): Promise<P
 export const fetchPublicCourse = async (idOrSlug: string): Promise<StoreCourseDetail | undefined> => {
     const res: ApiResponse<StoreCourseDetail> = await request.get(`shop/public/course/${encodeURIComponent(idOrSlug)}`)
     return res.data ?? undefined
+}
+
+export const sendStoreChat = async (data: StoreChatRequest): Promise<string> => {
+    const res: ApiResponse<{ reply: string }> = await request.post('shop/public/chat', data)
+    return res.data?.reply ?? ''
 }
 
 // ---- Customer: /shop/my/** (token attached by the shared axios instance) ----

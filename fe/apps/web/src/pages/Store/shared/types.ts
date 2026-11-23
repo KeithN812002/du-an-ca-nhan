@@ -236,3 +236,15 @@ export interface MyOrderSearchParams {
 
 export type ProductSortField = 'createdDate' | 'name' | 'minPrice'
 export type SortDirection = 'asc' | 'desc'
+
+export type StoreChatRole = 'USER' | 'ASSISTANT'
+
+export interface StoreChatMessage {
+    role: StoreChatRole
+    content: string
+}
+
+export interface StoreChatRequest {
+    messages: StoreChatMessage[]
+    language: string
+}

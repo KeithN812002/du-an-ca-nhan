@@ -58,6 +58,12 @@
             <optional>true</optional>
         </dependency>
 
+        <!-- Claude API (storefront chatbot) -->
+        <dependency>
+            <groupId>com.anthropic</groupId>
+            <artifactId>anthropic-java</artifactId>
+        </dependency>
+
         <!-- ModelMapper -->
         <dependency>
             <groupId>org.modelmapper</groupId>

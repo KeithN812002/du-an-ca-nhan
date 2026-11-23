@@ -317,5 +317,25 @@
         "noLessons": "This course has no lessons yet",
         "notEnrolledTitle": "You are not enrolled in this course",
         "notEnrolledDescription": "Enroll in or buy the course to start learning."
+    },
+    "chat": {
+        "title": "PokéAcademy Assistant",
+        "subtitle": "Ask about cards, sealed products and courses",
+        "open": "Open shopping assistant",
+        "close": "Close assistant",
+        "reset": "Start a new conversation",
+        "greeting": "Hi! I can help you find cards, compare card conditions or pick the right course. What are you looking for?",
+        "placeholder": "Type your question...",
+        "send": "Send",
+        "thinking": "Looking for an answer...",
+        "error": "The assistant could not answer, please try again",
+        "disclaimer": "The AI assistant can make mistakes. Exact prices and stock are on the product page.",
+        "viewCard": "View product →",
+        "viewCourse": "View course →",
+        "suggestions": {
+            "charizard": "Which Charizard cards are in stock?",
+            "sealed": "Suggest a booster box under 4 million VND",
+            "course": "Which course is good for new players?"
+        }
     }
 }

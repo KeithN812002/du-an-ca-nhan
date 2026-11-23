@@ -114,6 +114,10 @@ shop:                            # PokeAcademy shop (bom-shop)
     bank-code: <bank-code>
     account-no: <account-number>
     account-name: <account-holder>
+  chat:                          # storefront chatbot POST /shop/public/chat (Claude API); blank api-key = disabled
+    api-key: ${ANTHROPIC_API_KEY:}
+    model: claude-haiku-5-5
+    max-tool-rounds: 5           # model/tool round trips per question
 
 app.logging:
   use-json-format: false

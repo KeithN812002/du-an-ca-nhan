@@ -317,5 +317,25 @@
         "noLessons": "Khóa học chưa có bài học",
         "notEnrolledTitle": "Bạn chưa đăng ký khóa học này",
         "notEnrolledDescription": "Hãy đăng ký hoặc mua khóa học để bắt đầu học."
+    },
+    "chat": {
+        "title": "Trợ lý PokéAcademy",
+        "subtitle": "Hỏi về thẻ bài, hàng sealed và khóa học",
+        "open": "Mở trợ lý tư vấn",
+        "close": "Đóng trợ lý",
+        "reset": "Bắt đầu cuộc trò chuyện mới",
+        "greeting": "Xin chào! Mình có thể giúp bạn tìm thẻ bài, so sánh tình trạng thẻ hoặc chọn khóa học phù hợp. Bạn cần gì nào?",
+        "placeholder": "Nhập câu hỏi...",
+        "send": "Gửi",
+        "thinking": "Đang tìm câu trả lời...",
+        "error": "Trợ lý chưa trả lời được, vui lòng thử lại",
+        "disclaimer": "Trợ lý AI có thể nhầm lẫn. Giá và tồn kho chính xác nằm ở trang sản phẩm.",
+        "viewCard": "Xem sản phẩm →",
+        "viewCourse": "Xem khóa học →",
+        "suggestions": {
+            "charizard": "Có thẻ Charizard nào còn hàng không?",
+            "sealed": "Gợi ý booster box dưới 4 triệu",
+            "course": "Khóa học nào cho người mới chơi?"
+        }
     }
 }

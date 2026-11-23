@@ -64,6 +64,11 @@ shop:
     bank-code: <bank-code>
     account-no: <account-number>
     account-name: <account-holder>
+  # Chatbot storefront (Claude API). Để trống = tắt chatbot. Đặt biến môi trường ANTHROPIC_API_KEY cho BE hoặc điền thẳng key.
+  chat:
+    api-key: ${ANTHROPIC_API_KEY:}
+    model: claude-haiku-5-5
+    max-tool-rounds: 5
 
 app.logging:
   use-json-format: false

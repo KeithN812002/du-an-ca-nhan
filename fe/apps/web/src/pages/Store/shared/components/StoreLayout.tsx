@@ -2,6 +2,7 @@ import { useEffect, useRef, type ReactNode } from 'react'
 import { useRouterState } from '@tanstack/react-router'
 import { useExpiredSessionGuard } from '../hooks/useStoreSession'
 import { StoreBackdrop } from './StoreBackdrop'
+import { StoreChatWidget } from './StoreChatWidget'
 import { StoreFooter } from './StoreFooter'
 import { StoreHeader } from './StoreHeader'
 
@@ -28,6 +29,7 @@ export function StoreLayout({ children }: StoreLayoutProps) {
             <StoreHeader />
             <main className="flex-1 py-6">{children}</main>
             <StoreFooter />
+            <StoreChatWidget />
         </div>
     )
 }

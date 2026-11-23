@@ -2,6 +2,8 @@ package com.fpt.res.shop.controller;
 
 import com.fpt.bom.shop.dto.store.PublicCourseFilterRequest;
 import com.fpt.bom.shop.dto.store.PublicProductFilterRequest;
+import com.fpt.bom.shop.dto.store.StoreChatRequest;
+import com.fpt.bom.shop.service.StoreChatService;
 import com.fpt.bom.shop.service.StoreCourseService;
 import com.fpt.bom.shop.service.StoreProductService;
 import com.fpt.core.common.web.Response;
@@ -10,6 +12,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -23,6 +27,7 @@ public class StorePublicController {
 
     private final StoreProductService storeProductService;
     private final StoreCourseService storeCourseService;
+    private final StoreChatService storeChatService;
 
     @GetMapping("/card-set/list")
     public Response<?> cardSets() {
@@ -47,5 +52,10 @@ public class StorePublicController {
     @GetMapping("/course/{idOrSlug}")
     public Response<?> viewCourse(@PathVariable String idOrSlug) {
         return Response.ok(storeCourseService.view(idOrSlug));
+    }
+
+    @PostMapping("/chat")
+    public Response<?> chat(@Valid @RequestBody StoreChatRequest request) {
+        return Response.ok(storeChatService.chat(request));
     }
 }
