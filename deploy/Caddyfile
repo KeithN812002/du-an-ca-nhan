@@ -1,0 +1,19 @@
+# Reverse proxy duy nhất mở ra Internet. Caddy tự xin/gia hạn chứng chỉ HTTPS
+# (Let's Encrypt) cho APP_DOMAIN. Chưa mua domain: dùng <IP-VPS>.sslip.io (tự trỏ về IP).
+{$APP_DOMAIN} {
+	encode gzip
+
+	# API BE: /be/sa/... -> backend:8200/sa/... (giống proxy dev của Vite)
+	handle_path /be/* {
+		reverse_proxy backend:8200
+	}
+
+	# Keycloak chạy với KC_HTTP_RELATIVE_PATH=/auth nên giữ nguyên prefix.
+	handle /auth/* {
+		reverse_proxy keycloak:8080
+	}
+
+	handle {
+		reverse_proxy web:80
+	}
+}

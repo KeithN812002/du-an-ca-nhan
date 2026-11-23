@@ -10,6 +10,7 @@ Shop thẻ Pokémon TCG + khóa học online, dựng trên FPT core (phần dư�
 | Backend | `be/bom-shop` (logic), `be/res-shop` (controller): admin `/shop/*`, công khai `/shop/public/*`, khách `/shop/my/*` |
 | Frontend quản trị | `fe/apps/web/src/pages/Shop/*` (menu `SHOP`) |
 | Storefront công khai | `/store` — `fe/apps/web/src/routes/store/*` + `fe/apps/web/src/pages/Store/*` |
+| Deploy production (VPS + GitHub Actions) | [`docs/deployment.md`](docs/deployment.md) |
 Hạ tầng local: [`docker-compose.yml`](docker-compose.yml) (PostgreSQL, Redis, Consul, Keycloak, MinIO). Copy `.env.example` → `.env` và `docker/consul/consul-local.example.yml` → `docker/consul/consul-local.yml`, điền giá trị, rồi `podman compose up -d` (hoặc `docker compose up -d`). Compose tự chạy DDL shop và dữ liệu mẫu [`95-sample-data.sql`](docker/postgres/init/95-sample-data.sql) (lần đầu; 5 bộ thẻ, 18 sản phẩm, 3 khóa học — giá/tồn là giá trị mẫu) và [`96-sample-orders.sql`](docker/postgres/init/96-sample-orders.sql) (7 đơn đủ trạng thái, ghi danh, tiến độ của khách mẫu `khachhang01..03`, mật khẩu `KC_SAMPLE_CUSTOMER_PASSWORD` trong `.env`), nạp cấu hình vào Consul và import realm Keycloak từ [`docker/keycloak/import/`](docker/keycloak/import/pokeacademy-realm.json) (realm, client confidential, đăng ký khách, service account, admin ứng dụng).
 
 Thiết lập thêm so với core:

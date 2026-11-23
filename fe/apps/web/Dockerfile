@@ -1,52 +1,36 @@
-# Build stage
-FROM node:20-alpine AS builder
-
+# Image FE (apps/web) cho production. Build context: thư mục fe/ (monorepo pnpm).
+#   docker build -f apps/web/Dockerfile --build-arg FIS_SSO_URL=... fe/
+# Biến FIS_* được Vite nhúng vào bundle lúc build, nên truyền qua build-arg.
+FROM docker.io/library/node:20-alpine AS builder
 WORKDIR /app
+RUN corepack enable
 
-# Copy package files
-COPY package.json pnpm-lock.yaml ./
-COPY pnpm-workspace.yaml ./
+ARG FIS_API_BASE_URL=/be
+ARG FIS_APP_CODE
+ARG FIS_PUBLIC_URL=/
+ARG FIS_ENV_LABEL
+ARG FIS_SSO_URL
+ARG FIS_REALM
+ARG FIS_CLIENT_ID
+ARG FIS_REDIRECT_URL
+ARG FIS_GIT_COMMIT
+ENV FIS_API_BASE_URL=$FIS_API_BASE_URL \
+    FIS_APP_CODE=$FIS_APP_CODE \
+    FIS_PUBLIC_URL=$FIS_PUBLIC_URL \
+    FIS_ENV_LABEL=$FIS_ENV_LABEL \
+    FIS_SSO_URL=$FIS_SSO_URL \
+    FIS_REALM=$FIS_REALM \
+    FIS_CLIENT_ID=$FIS_CLIENT_ID \
+    FIS_REDIRECT_URL=$FIS_REDIRECT_URL \
+    FIS_GIT_COMMIT=$FIS_GIT_COMMIT
 
-# Install pnpm
-RUN npm install -g pnpm
-
-# Install dependencies
-RUN pnpm install --frozen-lockfile
-
-# Copy source code
 COPY . .
+# --ignore-scripts: bỏ hook "prepare" (lefthook install cần git, không có trong image).
+RUN pnpm install --frozen-lockfile --ignore-scripts && pnpm --filter ./apps/web build
 
-# Build the application
-RUN pnpm build
-
-# Production stage
-FROM nginx:alpine
-
-# Copy custom nginx config
-COPY nginx.conf /etc/nginx/conf.d/default.conf
-
-# Copy built files from builder
-COPY --from=builder /app/dist /usr/share/nginx/html
-
-# Create non-root user
-RUN addgroup -g 1001 -S nodejs && adduser -S nodejs -u 1001
-RUN chown -R nodejs:nodejs /usr/share/nginx/html
-RUN chown -R nodejs:nodejs /var/cache/nginx
-RUN chown -R nodejs:nodejs /var/log/nginx
-RUN chown -R nodejs:nodejs /etc/nginx/conf.d
-RUN touch /var/run/nginx.pid
-RUN chown -R nodejs:nodejs /var/run/nginx.pid
-
-# Switch to non-root user
-USER nodejs
-
-# Expose port
+FROM docker.io/library/nginx:1.27-alpine
+COPY apps/web/nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=builder /app/apps/web/dist /usr/share/nginx/html
 EXPOSE 80
-
-# Health check
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
     CMD wget --no-verbose --tries=1 --spider http://localhost/health || exit 1
-
-# Start nginx
-CMD ["nginx", "-g", "daemon off;"]
-

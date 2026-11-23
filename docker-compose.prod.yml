@@ -1,0 +1,80 @@
+# Bổ sung cho docker-compose.yml khi chạy production trên VPS:
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+# - Thêm BE, FE và Caddy (HTTPS). Chỉ Caddy mở cổng 80/443 ra ngoài.
+# - Đóng cổng các dịch vụ hạ tầng (chỉ truy cập trong mạng nội bộ compose).
+# Cần Docker Compose >= 2.24.4 (cú pháp !reset). Hướng dẫn: docs/deployment.md
+services:
+  postgres:
+    ports: !reset []
+  redis:
+    ports: !reset []
+  consul:
+    ports: !reset []
+  minio:
+    ports: !reset []
+
+  keycloak:
+    ports: !reset []
+    environment:
+      KC_HTTP_RELATIVE_PATH: /auth
+      KC_HOSTNAME: https://${APP_DOMAIN}/auth
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
+      KC_PROXY_HEADERS: xforwarded
+
+  backend:
+    build:
+      context: ./be
+    container_name: core-backend
+    restart: unless-stopped
+    environment:
+      SPRING_PROFILES_ACTIVE: local
+      SPRING_CLOUD_CONSUL_HOST: consul
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      consul-init:
+        condition: service_completed_successfully
+      redis:
+        condition: service_started
+      keycloak:
+        condition: service_started
+      minio:
+        condition: service_started
+
+  web:
+    build:
+      context: ./fe
+      dockerfile: apps/web/Dockerfile
+      args:
+        FIS_API_BASE_URL: /be
+        FIS_APP_CODE: ${FIS_APP_CODE}
+        FIS_SSO_URL: https://${APP_DOMAIN}/auth
+        FIS_REALM: ${KC_REALM}
+        FIS_CLIENT_ID: ${KC_CLIENT_ID}
+        FIS_REDIRECT_URL: ${FE_URL}
+        FIS_GIT_COMMIT: ${GIT_COMMIT:-}
+    container_name: core-web
+    restart: unless-stopped
+
+  caddy:
+    image: docker.io/library/caddy:2.8
+    container_name: core-caddy
+    restart: unless-stopped
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - web
+      - backend
+      - keycloak
+
+volumes:
+  caddy-data:
+  caddy-config:
