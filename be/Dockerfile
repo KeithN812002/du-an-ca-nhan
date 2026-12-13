@@ -1,5 +1,5 @@
 # Image BE cho production. Build context: thư mục be/.
-# Cấu hình runtime (DB, Keycloak, MinIO...) đọc từ Consul, không đóng gói vào image.
+# Cấu hình runtime (DB, Keycloak, MinIO...) đọc từ biến môi trường / application.yml, không đóng gói vào image.
 FROM docker.io/library/maven:3.9-eclipse-temurin-21 AS builder
 WORKDIR /src
 

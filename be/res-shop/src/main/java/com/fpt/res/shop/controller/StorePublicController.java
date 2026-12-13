@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.UUID;
 
-/** Anonymous storefront; the path is listed in the Consul {@code security.white-list}. */
+/** Anonymous storefront; the path is listed in {@code security.white-list}. */
 @RestController
 @RequestMapping("/shop/public")
 @RequiredArgsConstructor

@@ -343,18 +343,18 @@ public class CustomAuthorizationFilter extends GenericFilterBean {
 
     private List<String> getWhiteList() {
         try {
-            List<String> consulWhiteList = authorizationProperties != null
+            List<String> configuredWhiteList = authorizationProperties != null
                     ? authorizationProperties.getWhiteList()
                     : Collections.emptyList();
-            if (consulWhiteList != null && !consulWhiteList.isEmpty()) {
-                return consulWhiteList;
+            if (configuredWhiteList != null && !configuredWhiteList.isEmpty()) {
+                return configuredWhiteList;
             }
         } catch (Exception e) {
-            log.warn("Failed to get whitelist from Consul configuration", e);
+            log.warn("Failed to get whitelist from security.white-list configuration", e);
         }
 
         log.warn("No whitelist configuration found - returning empty list."
-                + " Please configure whitelist in Consul.");
+                + " Please configure security.white-list.");
         return Collections.emptyList();
     }
 

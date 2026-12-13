@@ -36,7 +36,7 @@ public class SecurityConfig {
     @Bean
     @Order(1)
     public SecurityFilterChain publicFilterChain(HttpSecurity http) {
-        List<String> whitelist = getWhitelistFromConsul();
+        List<String> whitelist = getWhitelist();
         if (whitelist.isEmpty()) {
             http.securityMatcher("/__no_public_endpoints__");
             return http.build();
@@ -71,7 +71,7 @@ public class SecurityConfig {
             Map<String, RequestMappingHandlerMapping> handlerMappings,
             ObjectProvider<UserPermissionProvider> permissionProviders) {
         return new CustomAuthorizationFilter(
-                getWhitelistFromConsul(),
+                getWhitelist(),
                 authorizationProperties,
                 applicationContext,
                 handlerMappings,
@@ -85,7 +85,7 @@ public class SecurityConfig {
         return new RestAuthenticationEntryPoint(messageResolver);
     }
 
-    private List<String> getWhitelistFromConsul() {
+    private List<String> getWhitelist() {
         List<String> whitelist = authorizationProperties.getWhiteList();
         return whitelist != null ? whitelist : Collections.emptyList();
     }

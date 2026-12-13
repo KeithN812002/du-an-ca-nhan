@@ -307,7 +307,7 @@ public class StoreChatServiceImpl implements StoreChatService {
                 .trim();
     }
 
-    /** Builds the client on first use and rebuilds it when the API key in Consul changes. */
+    /** Builds the client on first use and rebuilds it when the configured API key changes. */
     /** Package-private so tests can supply a stub client. */
     AnthropicClient client() {
         String apiKey = shopProperties.getChat().getApiKey();

@@ -1,14 +1,7 @@
-# Profile "it": integration tests. Replaces the Consul key config/core-app,local/data with dummy values;
+# Profile "it": integration tests. Overrides application.yml defaults with dummy values;
 # only PostgreSQL is real (Testcontainers, see the test class). Redis/Keycloak/MinIO are never called by the
 # endpoints under test, so their clients only need syntactically valid settings.
 spring:
-  cloud:
-    consul:
-      enabled: false
-      config:
-        enabled: false
-      discovery:
-        enabled: false
   security:
     oauth2:
       resourceserver:
