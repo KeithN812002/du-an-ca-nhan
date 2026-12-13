@@ -182,7 +182,7 @@ throw new BaseException("err.key", arg1, arg2);      // with message args
 
 ## 7. Config & secrets
 
-- All operational values (DB, Redis, MinIO, SSO, timeouts) come from **Consul** → bound to `*Properties` classes.
+- All operational values (DB, Redis, MinIO, SSO, timeouts) come from `application.yml` + **environment variables / `.env`** → bound to `*Properties` classes.
 - Never hard-code hosts/credentials/URLs/keys in Java. Never paste real configuration values into code or docs. Secrets use Jasypt `ENC(...)`.
 
 ---

@@ -1,9 +1,8 @@
-# Hạ tầng local cho PokéAcademy: PostgreSQL, Redis, Consul, Keycloak, MinIO.
-# BE (cổng 8200) và FE (cổng 8088) chạy trên máy host, kết nối qua localhost.
+# Hạ tầng local cho PokéAcademy: PostgreSQL, Redis, Keycloak, MinIO.
+# BE (cổng 8200) và FE (cổng 8088) chạy trên máy host, kết nối qua localhost và đọc cấu hình từ .env.
 #   1. Copy .env.example -> .env, điền giá trị.
-#   2. Copy docker/consul/consul-local.example.yml -> docker/consul/consul-local.yml, điền giá trị.
-#   3. (Tuỳ chọn) đặt DDL bảng sa_* vào docker/postgres/init/ với tên 10-*.sql.
-#   4. podman compose up -d   (hoặc docker compose up -d)
+#   2. (Tuỳ chọn) đặt DDL bảng sa_* vào docker/postgres/init/ với tên 10-*.sql.
+#   3. podman compose up -d   (hoặc docker compose up -d)
 # Image ghi đủ registry (docker.io/..., quay.io/...) để Podman không hỏi short-name.
 name: pokeacademy
 
@@ -38,41 +37,6 @@ services:
       - "6380:6379"
     volumes:
       - redis-data:/data
-
-  consul:
-    image: docker.io/hashicorp/consul:1.20
-    container_name: core-consul
-    restart: unless-stopped
-    command: agent -dev -client=0.0.0.0
-    ports:
-      - "8500:8500"
-    healthcheck:
-      test: ["CMD", "consul", "members"]
-      interval: 5s
-      timeout: 5s
-      retries: 10
-
-  # Consul -dev lưu KV trong RAM: nạp lại cấu hình BE mỗi lần `docker compose up`.
-  consul-init:
-    image: docker.io/hashicorp/consul:1.20
-    container_name: core-consul-init
-    depends_on:
-      consul:
-        condition: service_healthy
-    environment:
-      CONSUL_HTTP_ADDR: http://consul:8500
-    volumes:
-      - ./docker/consul:/config:ro
-    entrypoint: ["/bin/sh", "-c"]
-    command:
-      - |
-        if [ ! -f /config/consul-local.yml ]; then
-          echo "Thiếu docker/consul/consul-local.yml (copy từ consul-local.example.yml)"; exit 1
-        fi
-        # Tự chờ Consul: podman-compose có thể không đợi điều kiện service_healthy.
-        until consul members > /dev/null 2>&1; do sleep 1; done
-        consul kv put config/core-app,local/data @/config/consul-local.yml
-    restart: "no"
 
   keycloak:
     image: quay.io/keycloak/keycloak:26.0

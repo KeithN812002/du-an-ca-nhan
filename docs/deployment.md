@@ -1,13 +1,13 @@
 # Deploy production (VPS + GitHub Actions)
 
-Toàn bộ hệ thống (FE, BE, PostgreSQL, Redis, Consul, Keycloak, MinIO) chạy trên một VPS bằng Docker Compose. Mỗi lần push lên nhánh `main`/`master`, GitHub Actions SSH vào VPS, kéo code mới và build lại.
+Toàn bộ hệ thống (FE, BE, PostgreSQL, Redis, Keycloak, MinIO) chạy trên một VPS bằng Docker Compose. Mỗi lần push lên nhánh `main`/`master`, GitHub Actions SSH vào VPS, kéo code mới và build lại.
 
 ```text
 Internet ──443──> Caddy (HTTPS tự động)
-                   ├── /be/*   -> backend:8200   (Spring Boot, cấu hình từ Consul)
+                   ├── /be/*   -> backend:8200   (Spring Boot, cấu hình từ .env + application.yml)
                    ├── /auth/* -> keycloak:8080
                    └── /*      -> web:80         (nginx phục vụ SPA)
-postgres, redis, consul, minio: chỉ trong mạng nội bộ compose, không mở cổng ra ngoài.
+postgres, redis, minio: chỉ trong mạng nội bộ compose, không mở cổng ra ngoài.
 ```
 
 | File | Vai trò |
@@ -38,24 +38,18 @@ postgres, redis, consul, minio: chỉ trong mạng nội bộ compose, không m�
 
 ## 2. Tạo file bí mật trên VPS (một lần, không commit)
 
-Trong `/opt/pokeacademy`:
+Trong `/opt/pokeacademy`, chỉ cần tạo duy nhất file `.env`:
 
-1. `cp .env.example .env` rồi điền mọi giá trị. Riêng production:
-   - `APP_DOMAIN=<domain>`
-   - `FE_URL=https://<domain>` (Keycloak dùng làm redirect URI của client)
-   - Mật khẩu mạnh, ngẫu nhiên cho Postgres, Keycloak admin, MinIO, `KC_CLIENT_SECRET`.
-2. `cp docker/consul/consul-local.example.yml docker/consul/consul-local.yml`, điền giá trị và **đổi host sang tên service nội bộ**:
+```bash
+cp .env.example .env
+```
 
-   | Khoá | Giá trị production |
-   | ---- | ------------------ |
-   | `spring.datasource.url` | `jdbc:postgresql://postgres:5432/core` |
-   | `spring.security.oauth2.resourceserver.jwt.issuer-uri` | `https://<domain>/auth/realms/<realm>` |
-   | `redis.host` / `redis.port` / `redis.config.nodes` | `redis` / `6379` / `[ "redis:6379" ]` |
-   | `keycloak.auth-server-url` | `http://keycloak:8080/auth` |
-   | `minio.host-url` | `http://minio:9000` |
-   | `app.login-url` | `https://<domain>` |
+Điền mọi giá trị trong `.env`. Riêng production cần lưu ý:
+- `APP_DOMAIN=<domain>`
+- `FE_URL=https://<domain>` (Keycloak dùng làm redirect URI của client, BE dùng làm `app.login-url`)
+- Mật khẩu mạnh, ngẫu nhiên cho Postgres, Keycloak admin, MinIO, `KC_CLIENT_SECRET`, khóa AES `APP_EMAIL_CRYPTO_KEY` (16, 24 hoặc 32 ký tự ASCII), thông tin ngân hàng `SHOP_PAYMENT_*`, và `ANTHROPIC_API_KEY` (nếu bật chatbot).
 
-   `issuer-uri` phải là URL công khai vì token do Keycloak phát hành mang `iss` theo domain công khai.
+Không cần tự đổi host nội bộ: `docker-compose.prod.yml` tự nạp `.env` cho `backend` và ghi đè sẵn các biến mạng nội bộ Docker (`POSTGRES_HOST=postgres`, `POSTGRES_PORT=5432`, `REDIS_HOST=redis`, `REDIS_PORT=6379`, `KEYCLOAK_AUTH_SERVER_URL=http://keycloak:8080/auth`, `MINIO_HOST_URL=http://minio:9000`) cùng `JWT_ISSUER_URI=https://${APP_DOMAIN}/auth/realms/${KC_REALM}` (URL công khai khớp với `iss` trong token do Keycloak phát hành).
 
 ## 3. Chạy lần đầu
 
@@ -81,11 +75,10 @@ Kiểm tra: `https://<domain>` (FE), `https://<domain>/store` (storefront), `htt
    | `VPS_SSH_KEY` | nội dung file `deploy_key` (private) |
    | `VPS_APP_DIR` | `/opt/pokeacademy` |
 
-3. Push lên `main` hoặc `master` (hoặc tab Actions → Deploy → Run workflow). Workflow chạy `git reset --hard origin/<nhánh>` rồi `up -d --build`; file `.env` và `consul-local.yml` không bị đụng vì nằm trong `.gitignore`.
+3. Push lên `main` hoặc `master` (hoặc tab Actions → Deploy → Run workflow). Workflow chạy `git reset --hard origin/<nhánh>` rồi `up -d --build`; file `.env` không bị đụng vì nằm trong `.gitignore`.
 
 ## Lưu ý
 
 - Keycloak đang chạy `start-dev` (H2 trong volume `keycloak-data`), đủ cho dự án cá nhân; production nghiêm túc nên chuyển sang `start` với Postgres.
-- Consul chạy `-dev` (KV trong RAM); `consul-init` nạp lại cấu hình mỗi lần `up`.
 - Sao lưu định kỳ volume `postgres-data`, `minio-data`, `keycloak-data`.
-- Đổi cấu hình BE: sửa `docker/consul/consul-local.yml` trên VPS rồi `docker compose ... up -d consul-init && docker restart core-backend`.
+- Đổi cấu hình BE: sửa `.env` trên VPS rồi chạy `docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --force-recreate backend` (tạo lại container `core-backend` để nạp biến môi trường mới).

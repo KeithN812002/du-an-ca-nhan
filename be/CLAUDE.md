@@ -9,7 +9,7 @@ Reusable, domain-agnostic backend core. It provides infrastructure modules plus 
 
 ## Stack
 
-- Java 21, Spring Boot 4.1.1, Spring Cloud 2025.1.3, Jackson 3 (`tools.jackson`)
+- Java 21, Spring Boot 4.1.1, Jackson 3 (`tools.jackson`)
 - Multi-module Maven: core-* (infra) + bom-* (business logic) + res-* (controllers)
 - PostgreSQL + Spring Data JPA + Specification pattern
 - Redis (`CacheService` in core-cache)
@@ -35,6 +35,6 @@ Reusable, domain-agnostic backend core. It provides infrastructure modules plus 
 - Advanced queries use `SpecificationBuilder` (+ `JpaFieldSpecifications`/`JpaStringSpecifications`) — not raw JPQL unless necessary; paginate via `PageableUtils`, return `PageResult<T>`.
 - All business/validation errors → `throw new BaseException(codeOrI18nKey)`. i18n mandatory for user-facing messages (`MessageResolver`). Every key must exist in BOTH `core-common/.../messages.properties` and `messages_en.properties`; run `python scripts/check-i18n.py` after adding/renaming/removing keys (exit 1 = duplicate, vi/en mismatch, empty, missing, or unused key). IntelliJ "Unused property" is NOT reliable here (it cannot see `{key}` in validation annotations or runtime-built keys) — never delete keys based on it. Never concatenate details into the key (`"X: " + id`); pass them as args and use `{0}`.
 - Entities extend `EntityBase` (audit). Soft-delete is SELECTIVE: only entities with `isDeleted` → `delete()` sets `isDeleted=true` + reads filter `IsDeletedFalse`; others hard-delete. Check the entity first.
-- Config values (DB, Redis, MinIO, SSO) live in Consul, bound to `*Properties` — never hard-code in code/yaml. Never commit secrets.
+- Config values (DB, Redis, MinIO, SSO) come from `application.yml` defaults + environment variables / `.env`, bound to `*Properties` — never hard-code real hosts/credentials/secrets in code or yaml. Never commit secrets.
 - Email event types and template modules are plain string codes (see `core-email`); projects define their own constants, they are not enums in core.
 - Email template cache eviction: `EmailTemplateServiceImpl.update()` deletes key `email:template:{eventType}` — preserve it on template update (shared with any email worker that reads the same cache).

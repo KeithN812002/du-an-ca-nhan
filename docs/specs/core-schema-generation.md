@@ -14,13 +14,13 @@ Khi entity trong `be/bom-sa/**/entity` hoặc `be/core-email/**/entity` đổi (
 
 ## Cách sinh lại
 
-Cần hạ tầng đang chạy (`podman compose up -d`), vì BE đọc cấu hình từ Consul và kết nối DB lúc khởi động. Thao tác **chỉ ghi file**, không đổi DB (`ddl-auto` mặc định `none`).
+Cần hạ tầng đang chạy (`podman compose up -d`) và file `.env` ở thư mục gốc, vì BE đọc cấu hình từ `.env` và kết nối DB lúc khởi động. Thao tác **chỉ ghi file**, không đổi DB (`ddl-auto` mặc định `none`).
 
 ```powershell
 cd be
 mvn -q -DskipTests package
 $out = "$env:TEMP\generated-schema.sql"
-java -jar core-server\target\core-server-0.0.1-SNAPSHOT.jar --spring.profiles.active=local `
+java -jar core-server\target\core-server-0.0.1-SNAPSHOT.jar `
   --spring.jpa.properties.jakarta.persistence.schema-generation.scripts.action=create `
   "--spring.jpa.properties.jakarta.persistence.schema-generation.scripts.create-target=$out" `
   "--spring.jpa.properties.hibernate.hbm2ddl.delimiter=;" `

@@ -8,8 +8,6 @@ services:
     ports: !reset []
   redis:
     ports: !reset []
-  consul:
-    ports: !reset []
   minio:
     ports: !reset []
 
@@ -26,15 +24,20 @@ services:
       context: ./be
     container_name: core-backend
     restart: unless-stopped
+    env_file:
+      - .env
     environment:
-      SPRING_PROFILES_ACTIVE: local
-      SPRING_CLOUD_CONSUL_HOST: consul
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      KEYCLOAK_AUTH_SERVER_URL: http://keycloak:8080/auth
+      MINIO_HOST_URL: http://minio:9000
+      JWT_ISSUER_URI: https://${APP_DOMAIN}/auth/realms/${KC_REALM}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
     depends_on:
       postgres:
         condition: service_healthy
-      consul-init:
-        condition: service_completed_successfully
       redis:
         condition: service_started
       keycloak:
