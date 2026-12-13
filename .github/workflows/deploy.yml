@@ -4,7 +4,7 @@
 #   VPS_USER     user SSH (có quyền chạy docker)
 #   VPS_SSH_KEY  private key SSH (public key nằm trong ~/.ssh/authorized_keys của VPS)
 #   VPS_APP_DIR  thư mục đã clone repo trên VPS, vd /opt/pokeacademy
-# File bí mật (.env, docker/consul/consul-local.yml) chỉ nằm trên VPS, không nằm trong repo.
+# File bí mật (.env) chỉ nằm trên VPS, không nằm trong repo.
 name: Deploy
 
 on:

@@ -7,7 +7,7 @@ import org.springframework.stereotype.Component;
 import java.math.BigDecimal;
 
 /**
- * Shop settings bound from Consul (prefix {@code shop}): flat shipping fee and the bank account shown on
+ * Shop settings bound from configuration (prefix {@code shop}): flat shipping fee and the bank account shown on
  * bank-transfer orders.
  */
 @Data

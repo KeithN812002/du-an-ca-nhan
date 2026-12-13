@@ -19,7 +19,6 @@
 		<!-- Core Libraries -->
 		<modelmapper.version>3.2.7</modelmapper.version>
 		<anthropic-java.version>3.9.0</anthropic-java.version>
-		<spring-cloud.version>2025.1.3</spring-cloud.version>
 
 		<!-- Patched versions above the Spring Boot 4.1.1 BOM; remove once Boot ships them -->
 		<jackson-bom.version>3.2.3</jackson-bom.version>
@@ -274,15 +273,6 @@
 						<artifactId>okhttp</artifactId>
 					</exclusion>
 				</exclusions>
-			</dependency>
-
-			<!-- Spring Cloud BOM -->
-			<dependency>
-				<groupId>org.springframework.cloud</groupId>
-				<artifactId>spring-cloud-dependencies</artifactId>
-				<version>${spring-cloud.version}</version>
-				<type>pom</type>
-				<scope>import</scope>
 			</dependency>
 		</dependencies>
 	</dependencyManagement>
